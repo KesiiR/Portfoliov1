@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { TechBadge } from "@/components/tech-badge";
+import { StatusBadge } from "@/components/signature";
 import { earlierWork, experience, type Experience } from "@/lib/experience";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -51,12 +53,21 @@ export default function ExperiencePage() {
 }
 
 function ExperienceItem({ item }: { item: Experience }) {
+  const isCurrent = /now/i.test(item.period);
   return (
-    <li className="relative pl-6 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary after:absolute after:left-[3px] after:top-5 after:h-[calc(100%-1rem)] after:w-px after:bg-border last:after:hidden">
+    <li className="relative pl-6 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary before:ring-4 before:ring-primary/15 after:absolute after:left-0.75 after:top-5 after:h-[calc(100%-1rem)] after:w-px after:bg-linear-to-b after:from-primary/40 after:to-border last:after:hidden">
       <div className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          {item.period} · {item.location}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p
+            className={cn(
+              "font-mono text-xs uppercase tracking-widest",
+              isCurrent ? "text-primary" : "text-muted-foreground",
+            )}
+          >
+            {item.period} · {item.location}
+          </p>
+          {isCurrent && <StatusBadge>Current</StatusBadge>}
+        </div>
         <div>
           <h3 className="text-xl font-semibold tracking-tight">
             {item.role}
@@ -68,7 +79,12 @@ function ExperienceItem({ item }: { item: Experience }) {
           <ul className="space-y-2">
             {item.highlights.map((h) => (
               <li key={h} className="flex gap-3 text-sm text-foreground/80">
-                <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground/60" />
+                <span
+                  aria-hidden
+                  className="mt-1 shrink-0 font-mono text-primary"
+                >
+                  →
+                </span>
                 <span>{h}</span>
               </li>
             ))}

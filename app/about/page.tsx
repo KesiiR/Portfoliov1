@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { TechBadge } from "@/components/tech-badge";
-import { skills } from "@/lib/skills";
+import { MonoMetaRule } from "@/components/signature";
+import { ProfileCard } from "@/components/profile-card";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,13 +14,10 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <header className="mb-12 space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          About
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          Hi, I&apos;m Rebin.
-        </h1>
+      <header className="mb-40 space-y-8">
+        <MonoMetaRule label="00 — about" />
+        <h1 className="sr-only">About {site.name}</h1>
+        <ProfileCard />
       </header>
 
       <div className="space-y-6 text-base leading-relaxed text-foreground/90">
@@ -68,33 +65,42 @@ export default function AboutPage() {
       </div>
 
       <section className="mt-16 space-y-6">
-        <h2 className="text-xl font-semibold tracking-tight">
+        <MonoMetaRule label="01 — values" note="how i work" />
+        <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">
           What I value most
         </h2>
         <ul className="space-y-3 text-foreground/90">
           <li className="flex gap-3">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden className="mt-1 shrink-0 font-mono text-primary">
+              →
+            </span>
             <span>
               <strong className="font-medium">Clarity</strong> over
               cleverness.
             </span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden className="mt-1 shrink-0 font-mono text-primary">
+              →
+            </span>
             <span>
               <strong className="font-medium">Understanding</strong> over
               shortcuts.
             </span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden className="mt-1 shrink-0 font-mono text-primary">
+              →
+            </span>
             <span>
               Asking <strong className="font-medium">why</strong> as often as{" "}
               <strong className="font-medium">how</strong>.
             </span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden className="mt-1 shrink-0 font-mono text-primary">
+              →
+            </span>
             <span>
               <strong className="font-medium">Open feedback culture</strong>{" "}
               — the best teams are the ones where everyone dares to say
@@ -105,29 +111,14 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-16 space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Off-screen</h2>
+        <MonoMetaRule label="02 — off-screen" note="when not coding" />
+        <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">
+          Off-screen
+        </h2>
         <p className="text-foreground/90 text-pretty">
           Football, the gym, gaming, and far-too-serious rounds of Uno and
           Monopoly with friends and family.
         </p>
-      </section>
-
-      <section className="mt-16 space-y-6">
-        <h2 className="text-xl font-semibold tracking-tight">Stack</h2>
-        <div className="space-y-4">
-          {skills.map((group) => (
-            <div key={group.category} className="space-y-2">
-              <h3 className="text-sm font-medium text-muted-foreground">
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <TechBadge key={item} tech={item} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       <div className="mt-16">

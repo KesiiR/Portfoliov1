@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { ItalicAccent, MonoMetaRule } from "@/components/signature";
 import { ContactForm } from "./contact-form";
 import { site } from "@/lib/site";
 
@@ -14,11 +15,9 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <header className="mb-12 space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Contact
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl text-balance">
-          Tell me what you want to build.
+        <MonoMetaRule label="00 — contact" />
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl text-balance">
+          Tell me what you want to <ItalicAccent>build</ItalicAccent>.
         </h1>
         <p className="max-w-xl text-lg text-muted-foreground text-pretty">
           I reply to all serious inquiries within 24 hours — engagements,
@@ -31,12 +30,10 @@ export default function ContactPage() {
 
         <div className="hidden lg:block w-px bg-border/50" />
 
-        <aside className="space-y-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Direct
-            </p>
-            <ul className="mt-3 space-y-2">
+        <aside className="space-y-8">
+          <div className="space-y-3">
+            <MonoMetaRule label="01 — direct" />
+            <ul className="space-y-2">
               <ContactLink
                 href={site.links.email}
                 icon={<Mail className="size-4" />}
@@ -56,12 +53,10 @@ export default function ContactPage() {
               />
             </ul>
           </div>
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Location
-            </p>
-            <p className="mt-3 text-sm text-foreground/90">{site.location}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+          <div className="space-y-3">
+            <MonoMetaRule label="02 — location" />
+            <p className="text-sm text-foreground/90">{site.location}</p>
+            <p className="text-xs text-muted-foreground">
               Available remote across the Nordics.
             </p>
           </div>

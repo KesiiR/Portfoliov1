@@ -41,16 +41,24 @@ export function SiteNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                "group rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                 isActive(item.href)
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              {item.label}
-              {isActive(item.href) ? (
-                <span className="mx-3 -mt-0.5 block h-px bg-primary" />
-              ) : null}
+              <span className="relative inline-block">
+                {item.label}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute -bottom-1 left-0 right-0 h-px origin-left bg-primary transition-transform duration-200 ease-out",
+                    isActive(item.href)
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  )}
+                />
+              </span>
             </Link>
           ))}
         </nav>

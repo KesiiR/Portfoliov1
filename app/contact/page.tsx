@@ -8,19 +8,19 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Get in touch with ${site.name} — engagements, questions, or just a hello.`,
+  description: `Get in touch with ${site.name} - engagements, questions, or just a hello.`,
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <header className="mb-12 space-y-4">
-        <MonoMetaRule label="00 — contact" />
+        <MonoMetaRule label="00 - contact" />
         <h1 className="text-4xl font-medium tracking-tight sm:text-5xl text-balance">
           Tell me what you want to <ItalicAccent>build</ItalicAccent>.
         </h1>
         <p className="max-w-xl text-lg text-muted-foreground text-pretty">
-          I reply to all serious inquiries within 24 hours — engagements,
+          I reply to all serious inquiries within 24 hours - engagements,
           collaborations, or just an idea you want to bounce around.
         </p>
       </header>
@@ -32,7 +32,7 @@ export default function ContactPage() {
 
         <aside className="space-y-8">
           <div className="space-y-3">
-            <MonoMetaRule label="01 — direct" />
+            <MonoMetaRule label="01 - direct" />
             <ul className="space-y-2">
               <ContactLink
                 href={site.links.email}
@@ -54,7 +54,7 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className="space-y-3">
-            <MonoMetaRule label="02 — location" />
+            <MonoMetaRule label="02 - location" />
             <p className="text-sm text-foreground/90">{site.location}</p>
             <p className="text-xs text-muted-foreground">
               Available remote across the Nordics.

@@ -6,16 +6,20 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
+import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { sendContact } from "./actions";
 import { cn } from "@/lib/utils";
+
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 const FormSchema = z.object({
   name: z.string().min(2, "Please enter your name").max(80),
-  email: z.string().email("Invalid email address"),
+  email: z.email("Invalid email address"),
   subject: z.string().min(2, "Subject is required").max(120),
   message: z.string().min(10, "Please write at least 10 characters").max(4000),
 });
@@ -23,7 +27,7 @@ const FormSchema = z.object({
 type FormValues = z.infer<typeof FormSchema>;
 
 export function ContactForm() {
-  const [isPending, startTransition] = React.useTransition();
+  const [isPending, setIsPending] = React.useState(false);
   const {
     register,
     handleSubmit,
@@ -34,16 +38,35 @@ export function ContactForm() {
     defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  const onSubmit = handleSubmit((data) => {
-    startTransition(async () => {
-      const result = await sendContact(data);
-      if (result.ok) {
-        toast.success("Thanks! I'll get back to you shortly.");
-        reset();
-      } else {
-        toast.error(result.error);
-      }
-    });
+  const onSubmit = handleSubmit(async (data) => {
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      toast.error(
+        "Email service isn't configured yet. Please email me directly.",
+      );
+      return;
+    }
+
+    setIsPending(true);
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          name: data.name,
+          email: data.email,
+          subject: data.subject,
+          message: data.message,
+        },
+        { publicKey: PUBLIC_KEY },
+      );
+      toast.success("Thanks! I'll get back to you shortly.");
+      reset();
+    } catch (err) {
+      console.error("[contact] EmailJS send failed:", err);
+      toast.error("Something went wrong. Please try again or email me directly.");
+    } finally {
+      setIsPending(false);
+    }
   });
 
   return (

@@ -69,7 +69,7 @@ export const projects: Project[] = [
     highlights: [
       "Modular architecture (chains / prompts / retrievers / memory / utils)",
       "Smart self-adjusting retriever (top-grade extra)",
-      "Shows source references in answers — no black box",
+      "Shows source references in answers - no black box",
     ],
     links: {},
     featured: true,
@@ -77,7 +77,7 @@ export const projects: Project[] = [
   {
     slug: "zenbu",
     title: "Zenbu",
-    tagline: "Build Your Own Bowl — asian fusion takeaway.",
+    tagline: "Build Your Own Bowl - asian fusion takeaway.",
     summary:
       "An asian fusion takeaway app inspired by Wok to Walk. The hallmark feature is ”Build Your Own Bowl” where the customer picks base, protein, vegetables, and sauce. Two views: a customer flow with order tracking and a staff view to handle incoming orders. The name Zenbu (全部) means ”everything” in Japanese.",
     year: 2025,
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     highlights: [
       "Customizable bowl builder with live price updates",
       "JWT auth via httpOnly cookies instead of localStorage",
-      "Two separate flows — customer and staff — in the same app",
+      "Two separate flows - customer and staff - in the same app",
     ],
     links: {},
     featured: true,
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     role: "Solo (final exam project)",
     stack: ["React", "TypeScript", "React Router", "Vite"],
     highlights: [
-      "Strict validation — players, shoes, and lanes always match",
+      "Strict validation - players, shoes, and lanes always match",
       "Confirmation page with generated booking number",
       "Integrates with an AWS API Gateway backend",
     ],
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     highlights: [
       "Live menu data injected into the prompt context",
       "Few-shot prompting for consistent recommendations",
-      "Fully local — no calls to external LLM providers",
+      "Fully local - no calls to external LLM providers",
     ],
     links: {},
   },
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     role: "Solo (AI course)",
     stack: ["React", "LangChain.js", "Ollama"],
     highlights: [
-      "Two modes — translation and grammar correction",
+      "Two modes - translation and grammar correction",
       "BufferMemory for conversational context",
       "Local LLM via Ollama",
     ],
@@ -170,7 +170,7 @@ export const projects: Project[] = [
       "Serverless Framework",
     ],
     highlights: [
-      "Fully serverless — no servers to maintain",
+      "Fully serverless - no servers to maintain",
       "Filtering and sorting in the backend, not the frontend",
       "Validation at the Lambda layer before any database write",
     ],

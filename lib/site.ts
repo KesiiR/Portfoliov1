@@ -1,6 +1,6 @@
 export const site = {
   name: "Rebin Youssef",
-  title: "Rebin Youssef — Frontend / Fullstack Developer",
+  title: "Rebin Youssef - Frontend / Fullstack Developer",
   shortTitle: "Rebin Youssef",
   description:
     "Frontend / fullstack developer building fast, accessible web apps with Next.js, React and TypeScript. Based in Sweden.",

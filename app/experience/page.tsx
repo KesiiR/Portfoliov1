@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: `Roles and engagements — what ${site.name} has worked on.`,
+  description: `Roles and engagements - what ${site.name} has worked on.`,
 };
 
 export default function ExperiencePage() {
@@ -35,7 +35,7 @@ export default function ExperiencePage() {
           </h2>
           <p className="max-w-2xl text-base leading-relaxed text-foreground/90 text-pretty">
             Before I chose to focus on development I spent eight years
-            working with people — mostly youth in vulnerable situations.
+            working with people - mostly youth in vulnerable situations.
             It&apos;s a background I bring with me into tech: patience, the
             ability to read a room, and being able to communicate clearly
             even when things are complicated.

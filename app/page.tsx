@@ -53,7 +53,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-130 text-lg leading-relaxed text-muted-foreground text-pretty">
-              I&apos;m {site.name.split(" ")[0]} — a developer based in{" "}
+              I&apos;m {site.name.split(" ")[0]} - a developer based in{" "}
               {site.location}. I design and build products from idea to
               production, with a focus on performance, design quality, and
               readable code.
@@ -122,7 +122,7 @@ export default function HomePage() {
       <section className="border-b border-border">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
           <div className="mb-10 space-y-3">
-            <MonoMetaRule label="01 — projects" note="three i'm proud of" />
+            <MonoMetaRule label="01 - projects" note="three i'm proud of" />
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
                 Selected projects
@@ -148,7 +148,7 @@ export default function HomePage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
           <div className="mb-10 space-y-3">
-            <MonoMetaRule label="02 — stack" note="tools i reach for" />
+            <MonoMetaRule label="02 - stack" note="tools i reach for" />
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
               Stack
             </h2>

@@ -26,7 +26,7 @@ export async function generateMetadata(
     title: project.title,
     description: project.tagline,
     openGraph: {
-      title: `${project.title} — ${site.shortTitle}`,
+      title: `${project.title} - ${site.shortTitle}`,
       description: project.tagline,
       type: "article",
     },

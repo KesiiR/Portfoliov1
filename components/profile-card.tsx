@@ -54,7 +54,7 @@ export function ProfileCard({
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      /* clipboard blocked — silent */
+      /* clipboard blocked - silent */
     }
   };
 
@@ -77,7 +77,7 @@ export function ProfileCard({
         className="pointer-events-none absolute inset-x-0 top-[72%] -bottom-10 z-0 rounded-[28px] bg-primary/40 shadow-[0_40px_80px_-16px_oklch(0.72_0.18_25/0.55)]"
       />
 
-      {/* tagline strip — visible below the card */}
+      {/* tagline strip - visible below the card */}
       <div className="absolute inset-x-0 -bottom-10 z-0 mx-auto flex items-center justify-center gap-2 py-3 text-center text-sm font-medium text-foreground">
         <Zap className="size-4" />
         {glowText}
@@ -95,7 +95,7 @@ export function ProfileCard({
             </div>
             <div className="flex items-center gap-2 opacity-80">
               <Clock className="size-4" />
-              <span className="tabular-nums">{timeText || "—:—"}</span>
+              <span className="tabular-nums">{timeText || "-:-"}</span>
             </div>
           </div>
 

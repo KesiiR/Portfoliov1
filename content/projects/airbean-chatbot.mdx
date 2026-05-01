@@ -6,20 +6,20 @@ AI course project. Build a frontend-only chatbot for a coffee app (AirBean) that
 
 1. On app start, live menu data is fetched from AirBean's API
 2. The menu data is injected as context into the prompt to a local LLM via **Ollama**
-3. The user chats with the bot — "I want something strong and not too milky" — and the bot recommends matching drinks
+3. The user chats with the bot - "I want something strong and not too milky" - and the bot recommends matching drinks
 
 ## Custom prompt template
 
-This is where the project got interesting. A plain prompt without structure performed poorly — the bot often forgot the menu or recommended drinks that didn&apos;t exist. The fix was a structured template with:
+This is where the project got interesting. A plain prompt without structure performed poorly - the bot often forgot the menu or recommended drinks that didn&apos;t exist. The fix was a structured template with:
 
-- **Few-shot prompting** — 2-3 example conversations in the prompt that show the format and tone
-- **Explicit constraint** — "only recommend from the following list: ..."
-- **Recommendation logic** — instructions on how preferences (strong / sweet / vegan / etc.) should be weighted
+- **Few-shot prompting** - 2-3 example conversations in the prompt that show the format and tone
+- **Explicit constraint** - "only recommend from the following list: ..."
+- **Recommendation logic** - instructions on how preferences (strong / sweet / vegan / etc.) should be weighted
 
 ## Technical choices
 
-- **Frontend-only** — no backend, no database. All state in React, all AI logic via LangChain.js directly in the client against Ollama on localhost.
-- **Local LLM** via Ollama — no external API costs, but requires Ollama running locally for the app to work.
+- **Frontend-only** - no backend, no database. All state in React, all AI logic via LangChain.js directly in the client against Ollama on localhost.
+- **Local LLM** via Ollama - no external API costs, but requires Ollama running locally for the app to work.
 
 ## What I took away
 

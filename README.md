@@ -1,4 +1,4 @@
-# Rebin Youssef — Portfolio
+# Rebin Youssef - Portfolio
 
 Personal portfolio site showcasing selected projects, experience, and a way to get in touch.
 

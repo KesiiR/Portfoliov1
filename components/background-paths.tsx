@@ -3,8 +3,6 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const PATH_COLOR = "oklch(0.86 0.12 25)"; // light coral red
-
 function FloatingPaths({ position }: { position: number }) {
   const paths = Array.from({ length: 36 }, (_, i) => ({
     id: i,
@@ -21,6 +19,7 @@ function FloatingPaths({ position }: { position: number }) {
   return (
     <svg
       className="absolute inset-0 size-full"
+      style={{ color: "var(--path-stroke)" }}
       viewBox="0 0 696 316"
       fill="none"
       preserveAspectRatio="xMidYMid slice"
@@ -30,7 +29,7 @@ function FloatingPaths({ position }: { position: number }) {
         <motion.path
           key={path.id}
           d={path.d}
-          stroke={PATH_COLOR}
+          stroke="currentColor"
           strokeWidth={path.width}
           strokeOpacity={0.08 + path.id * 0.012}
           initial={{ pathLength: 0.3, opacity: 0.3 }}

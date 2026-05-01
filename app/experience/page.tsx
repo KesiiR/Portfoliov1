@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TechBadge } from "@/components/tech-badge";
-import { StatusBadge } from "@/components/signature";
+import { MonoMetaRule, StatusBadge } from "@/components/signature";
 import { earlierWork, experience, type Experience } from "@/lib/experience";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -14,10 +14,8 @@ export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <header className="mb-12 space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Experience
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+        <MonoMetaRule label="00 - experience" />
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
           Roles and engagements
         </h1>
       </header>
@@ -30,7 +28,7 @@ export default function ExperiencePage() {
 
       <section className="mt-24 space-y-8">
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">
             Background
           </h2>
           <p className="max-w-2xl text-base leading-relaxed text-foreground/90 text-pretty">
@@ -69,7 +67,7 @@ function ExperienceItem({ item }: { item: Experience }) {
           {isCurrent && <StatusBadge>Current</StatusBadge>}
         </div>
         <div>
-          <h3 className="text-xl font-semibold tracking-tight">
+          <h3 className="text-xl font-medium tracking-tight">
             {item.role}
           </h3>
           <p className="text-sm text-muted-foreground">{item.company}</p>

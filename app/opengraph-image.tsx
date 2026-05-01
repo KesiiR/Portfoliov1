@@ -12,13 +12,13 @@ export default async function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0a0a0a",
+          background: "#1d1916",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
           fontFamily: "system-ui, sans-serif",
-          color: "#fafafa",
+          color: "#f4f0ec",
         }}
       >
         <div
@@ -27,7 +27,7 @@ export default async function OpenGraphImage() {
             alignItems: "center",
             gap: 16,
             fontSize: 24,
-            color: "#a3a3a3",
+            color: "#a89c92",
           }}
         >
           <div
@@ -35,13 +35,13 @@ export default async function OpenGraphImage() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: "#a3e635",
-              color: "#1a1f0e",
+              background: "#e07565",
+              color: "#1d1916",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 22,
-              fontWeight: 700,
+              fontWeight: 500,
             }}
           >
             RY
@@ -60,19 +60,19 @@ export default async function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 72,
-              fontWeight: 600,
+              fontWeight: 500,
               letterSpacing: -2,
               lineHeight: 1.05,
               maxWidth: 980,
             }}
           >
-            Frontend / fullstack developer building fast, accessible web apps.
+            Frontend / fullstack developer building real products.
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#a3e635",
+              color: "#e07565",
             }}
           >
             {site.url.replace(/^https?:\/\//, "")}

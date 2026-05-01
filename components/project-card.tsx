@@ -62,7 +62,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {statusLabel[project.status]}
             </span>
           </div>
-          <h3 className="text-lg font-semibold tracking-tight text-foreground">
+          <h3 className="text-lg font-medium tracking-tight text-foreground">
             {project.title}
           </h3>
         </div>

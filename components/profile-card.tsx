@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Clock, Copy, Plus, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PulseDot } from "@/components/signature";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
@@ -74,7 +75,11 @@ export function ProfileCard({
       {/* coral glow shelf behind the card */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[72%] -bottom-10 z-0 rounded-[28px] bg-primary/40 shadow-[0_40px_80px_-16px_oklch(0.72_0.18_25/0.55)]"
+        style={{
+          boxShadow:
+            "0 40px 80px -16px color-mix(in oklch, var(--primary) 55%, transparent)",
+        }}
+        className="pointer-events-none absolute inset-x-0 top-[72%] -bottom-10 z-0 rounded-[28px] bg-primary/40"
       />
 
       {/* tagline strip - visible below the card */}
@@ -87,10 +92,7 @@ export function ProfileCard({
         <CardContent className="p-6 sm:p-8">
           <div className="mb-6 flex items-center justify-between text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
-              <span className="relative inline-flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
-              </span>
+              <PulseDot className="size-2.5" />
               <span className="select-none">{statusText}</span>
             </div>
             <div className="flex items-center gap-2 opacity-80">

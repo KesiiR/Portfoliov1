@@ -36,13 +36,13 @@ export async function generateMetadata(
 const mdxComponents = {
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
-      className="mt-12 mb-4 text-2xl font-semibold tracking-tight text-foreground"
+      className="mt-12 mb-4 text-2xl font-medium tracking-tight text-foreground"
       {...props}
     />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
-      className="mt-8 mb-3 text-lg font-semibold tracking-tight text-foreground"
+      className="mt-8 mb-3 text-lg font-medium tracking-tight text-foreground"
       {...props}
     />
   ),
@@ -65,7 +65,7 @@ const mdxComponents = {
     />
   ),
   strong: (props: React.HTMLAttributes<HTMLElement>) => (
-    <strong className="font-semibold text-foreground" {...props} />
+    <strong className="font-medium text-foreground" {...props} />
   ),
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
@@ -114,7 +114,7 @@ export default async function ProjectPage({
             </>
           )}
         </div>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl text-balance">
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl text-balance">
           {project.title}
         </h1>
         <p className="text-xl text-muted-foreground text-pretty">

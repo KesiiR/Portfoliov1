@@ -1,19 +1,19 @@
 ## Background
 
-School project, four people on the team. We were tasked with building a takeaway app inspired by Wok to Walk — asian fusion, customizable bowls. The name **Zenbu** (全部) means "everything" in Japanese, which fits the build-your-own concept.
+School project, four people on the team. We were tasked with building a takeaway app inspired by Wok to Walk - asian fusion, customizable bowls. The name **Zenbu** (全部) means "everything" in Japanese, which fits the build-your-own concept.
 
 ## What we built
 
 Two flows in one app:
 
-- **Customer view** — you build your bowl by picking base, protein, vegetables, and sauce. Price updates live as you add ingredients. Order tracking after checkout.
-- **Staff view** — separate login, sees incoming orders, can mark them "in preparation" / "ready for pickup" / "delivered".
+- **Customer view** - you build your bowl by picking base, protein, vegetables, and sauce. Price updates live as you add ingredients. Order tracking after checkout.
+- **Staff view** - separate login, sees incoming orders, can mark them "in preparation" / "ready for pickup" / "delivered".
 
 ## Technical choices
 
 - **JWT in httpOnly cookies** instead of localStorage. A bit more backend config, but XSS attacks can&apos;t steal the token.
-- **Zustand** for state — much simpler than Redux for an app this size, and none of us had used it, so we picked up something new.
-- **MongoDB** for flexible ingredient modeling — bowl configurations can look any way, schemaless fit.
+- **Zustand** for state - much simpler than Redux for an app this size, and none of us had used it, so we picked up something new.
+- **MongoDB** for flexible ingredient modeling - bowl configurations can look any way, schemaless fit.
 
 Deployed with the React frontend on AWS S3 and the Express backend on Render.
 
@@ -23,4 +23,4 @@ We split work across frontend / backend / design / DevOps but worked closely. I 
 
 ## What I took away
 
-Working on a team of four is a different sport from going solo. We spent more time syncing than I&apos;d expected — and it was worth it. Code reviews caught things I never would have spotted alone.
+Working on a team of four is a different sport from going solo. We spent more time syncing than I&apos;d expected - and it was worth it. Code reviews caught things I never would have spotted alone.

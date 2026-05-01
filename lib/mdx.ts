@@ -1,6 +1,5 @@
 import path from "node:path";
 import { promises as fs } from "node:fs";
-import { compileMDX } from "next-mdx-remote/rsc";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "projects");
 

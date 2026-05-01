@@ -12,13 +12,13 @@ export const experience: Experience[] = [
   {
     company: "Independent",
     role: "Frontend / fullstack developer",
-    period: "2025 — now",
+    period: "2025 - now",
     location: "Sweden",
     summary:
-      "Building my own products end to end. Practify, an internship platform for Swedish vocational IT programs, is the largest ongoing project — designed, coded, and deployed solo, now live at practify.se.",
+      "Building my own products end to end. Practify, an internship platform for Swedish vocational IT programs, is the largest ongoing project - designed, coded, and deployed solo, now live at practify.se.",
     highlights: [
       "Shipped Practify from idea to deployed product as a solo developer",
-      "Owning the full stack — product decisions, design, code, and deployment",
+      "Owning the full stack - product decisions, design, code, and deployment",
       "Iterating on feedback from students, companies, and coordinators",
     ],
     stack: [
@@ -34,13 +34,13 @@ export const experience: Experience[] = [
   {
     company: "IDi Profiling",
     role: "Frontend developer (LIA / internship)",
-    period: "Jan — Jun 2026",
+    period: "Jan - Jun 2026",
     location: "Stockholm",
     summary:
-      "Shipped real production code on a small team — diving into everything from React features to C#/.NET backend and PostgreSQL migrations from day one.",
+      "Shipped real production code on a small team - diving into everything from React features to C#/.NET backend and PostgreSQL migrations from day one.",
     highlights: [
       "Contributing production code from day one on a small team",
-      "Working across the stack — React frontend, C#/.NET backend, PostgreSQL",
+      "Working across the stack - React frontend, C#/.NET backend, PostgreSQL",
       "Authored and ran database migrations against a live PostgreSQL setup",
     ],
     stack: [
@@ -57,7 +57,7 @@ export const earlierWork: Experience[] = [
   {
     company: "Eskilstuna kommun",
     role: "Youth recreation leader",
-    period: "2022 — now",
+    period: "2022 - now",
     location: "Eskilstuna",
     summary:
       "Supporting youth aged 12 to 20 with guidance and meaningful free time. Working closely with social services, schools, and police on questions of safety and youth development.",
@@ -73,15 +73,15 @@ export const earlierWork: Experience[] = [
   {
     company: "Stenhammarsskolan",
     role: "Student mentor",
-    period: "2020 — 2021",
+    period: "2020 - 2021",
     location: "Flen",
     summary:
-      "Mentor for students with special needs — including ADHD, autism, and dyslexia. Worked preventatively to increase attendance and create a safer school environment.",
+      "Mentor for students with special needs - including ADHD, autism, and dyslexia. Worked preventatively to increase attendance and create a safer school environment.",
   },
   {
     company: "Meby Behandlingshem (treatment center)",
     role: "Care assistant / Support worker",
-    period: "2016 — 2020",
+    period: "2016 - 2020",
     location: "Flen",
     summary:
       "Four years supporting at-risk youth in finding a better path forward. This is where I developed my leadership, my ability to handle pressure, and an analytical eye for people and situations that I still rely on today.",

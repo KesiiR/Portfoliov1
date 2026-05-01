@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -43,3 +44,15 @@ next-env.d.ts
 # claude code (project-local config & skills, not for github)
 .claude/
 CLAUDE.md
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.history/
+
+# OS
+Thumbs.db
+Desktop.ini
+ehthumbs.db

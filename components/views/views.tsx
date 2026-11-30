@@ -85,33 +85,43 @@ export function ProjectsView({ locale }: { locale: Locale }) {
         <h2 id="featured" className="m-0 mb-8 text-[clamp(1.625rem,1.4rem+0.8vw,2.125rem)] font-semibold tracking-[-0.015em]">
           {ui.projectsPage.featured[locale]}
         </h2>
-        <ol className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+        {/*
+          Shared rows: each card spans four rows of the list grid (visual, title,
+          description, status) through subgrid, so cards in the same grid row
+          align row by row whatever their text length. Every visual uses the same
+          16:11 well; browser frames bleed off its bottom edge, the phone is
+          height-driven and centred.
+        */}
+        <ol className="m-0 grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-3">
           {flagships.map((p, index) => {
             const s = shot(p.cover, locale);
             return (
-              <li key={p.slug} className="project-card relative flex flex-col gap-3">
-                <div className="card-well overflow-hidden rounded-xl px-5 pt-5" style={{ background: `var(${p.tint})` }}>
+              <li key={p.slug} className="project-card relative row-span-4 grid grid-rows-subgrid gap-y-3">
+                <div className="card-well relative aspect-[16/11] overflow-hidden rounded-xl px-5 pt-5" style={{ background: `var(${p.tint})` }}>
                   <span className="card-spot" aria-hidden="true" />
                   {s ? (
-                    <div className="relative z-[1]">
-                      {s.kind === "mobile" ? (
-                        <div className="mx-auto w-[46%] overflow-hidden rounded-t-[22px] border-x-[5px] border-t-[5px]" style={{ borderColor: "var(--phone-bezel)" }}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={s.src} alt={s.alt[locale]} width={s.width} height={s.height} loading="lazy" className="block aspect-[9/12] h-auto w-full object-cover object-top" />
-                        </div>
-                      ) : (
+                    s.kind === "mobile" ? (
+                      <div
+                        className="relative z-[1] mx-auto aspect-[9/13] h-full overflow-hidden rounded-t-[22px] border-x-[5px] border-t-[5px]"
+                        style={{ borderColor: "var(--phone-bezel)" }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.src} alt={s.alt[locale]} width={s.width} height={s.height} loading="lazy" className="block h-full w-full object-cover object-top" />
+                      </div>
+                    ) : (
+                      <div className="relative z-[1]">
                         <BrowserFrame shot={s} locale={locale} sizes="(min-width: 768px) 30vw, 92vw" shadow={false} className="rounded-b-none" priority={index === 0} />
-                      )}
-                    </div>
+                      </div>
+                    )
                   ) : null}
                 </div>
-                <h3 className={p.serifTitle ? "m-0 mt-1 font-serif text-[28px] font-normal italic" : "m-0 mt-1 text-h3"}>
+                <h3 className="m-0 mt-1 text-h3">
                   <Link href={localePath(locale, `/projects/${p.slug}`)} className="stretched-link text-ink no-underline">
                     {p.title}
                   </Link>
                 </h3>
-                <p className="m-0 text-base">{p.card[locale]}</p>
-                <p className="m-0 text-sm text-muted">{p.status[locale]}</p>
+                <p className="m-0 self-start text-base">{p.card[locale]}</p>
+                <StatusLine project={p} locale={locale} className="self-start text-sm text-muted" />
               </li>
             );
           })}

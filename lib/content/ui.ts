@@ -167,7 +167,7 @@ export const ui = {
       sv: "Nio projekt som visar vad jag bygger i dag: live-produkter, appar under utveckling, automation och AI. Varje sida visar riktiga skärmar och säger rakt ut vad som är live, vad som är under utveckling och vad jag gjorde.",
     },
     note: { en: "the deep dives", sv: "fördjupningarna" },
-    featured: { en: "Featured", sv: "Utvalda" },
+    featured: { en: "Featured projects", sv: "Utvalda projekt" },
     showcaseKicker: { en: "Engineering deep dive", sv: "Teknisk fördjupning" },
     all: { en: "All projects", sv: "Alla projekt" },
     retiredNote: {

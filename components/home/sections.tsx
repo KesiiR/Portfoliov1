@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "@/components/link";
 import { localePath, type Locale } from "@/lib/i18n";
 import { evidence } from "@/lib/content/evidence";
@@ -38,7 +39,11 @@ export function MoreProjects({ locale }: { locale: Locale }) {
 export function Evidence({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="ev" className="relative mt-[72px] overflow-hidden py-[72px] md:mt-32 md:py-[120px]" style={{ background: "var(--panel)" }}>
-      <div aria-hidden="true" className="absolute top-[-20%] right-[-10%] h-[70%] w-[70%]">
+      {/* Same contour field, faded out before it reaches the text columns so it stays secondary here. */}
+      <div
+        aria-hidden="true"
+        className="absolute top-[-20%] right-[-10%] h-[70%] w-[70%] [mask-image:linear-gradient(205deg,#000_15%,transparent_62%)]"
+      >
         <ContourField width={900} height={500} lines={16} seed={0.4} opacity={0.2} />
       </div>
       <div
@@ -55,35 +60,56 @@ export function Evidence({ locale }: { locale: Locale }) {
             {ui.sections.evidenceLead[locale]}
           </p>
         </div>
-        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/*
+          Shared rows: every group spans 1 + 3 × items rows of the outer grid
+          (heading, then title / description / evidence per item) through
+          subgrid, so headings, separators, titles, descriptions and evidence
+          lines align across the columns of one grid row. DOM order stays
+          group by group for reading and keyboard order.
+        */}
+        <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {evidence.map((group) => (
-            <div key={group.title.en}>
-              <h3 className="m-0 mb-1 text-[15px] font-semibold" style={{ color: "var(--brand)" }}>
+            <div
+              key={group.title.en}
+              data-ev-group
+              className="grid grid-rows-subgrid gap-y-0 pb-10 lg:pb-0"
+              style={{ gridRow: `span ${1 + group.items.length * 3}` }}
+            >
+              <h3 className="m-0 pb-1 text-[15px] font-semibold" style={{ color: "var(--brand)" }}>
                 {group.title[locale]}
               </h3>
               {group.items.map((item) => (
-                <div key={item.title.en} className="flex flex-col gap-1.5 border-t py-4" style={{ borderColor: "var(--panel-rule)" }}>
-                  <h4 className="m-0 text-[17px] font-semibold" style={{ color: "var(--on-panel)" }}>
+                <div
+                  key={item.title.en}
+                  className="row-span-3 grid grid-rows-subgrid gap-y-1.5 border-t py-4"
+                  style={{ borderColor: "var(--panel-rule)" }}
+                >
+                  <h4 className="m-0 text-[17px] leading-snug font-semibold" style={{ color: "var(--on-panel)" }}>
                     {item.title[locale]}
                   </h4>
                   <p className="m-0 text-[15px] leading-normal" style={{ color: "var(--on-panel-2)" }}>
                     {item.body[locale]}
                   </p>
-                  <p className="m-0 text-sm" style={{ color: "var(--on-panel-2)" }}>
+                  <p className="m-0 self-start text-sm leading-6" style={{ color: "var(--on-panel-2)" }}>
                     {item.projects.map((slug, i) => {
                       const p = getProject(slug);
                       if (!p) return null;
+                      // Comma glued to its link, so a wrapped line never starts with punctuation.
+                      const last = i === item.projects.length - 1;
                       return (
-                        <span key={slug}>
-                          {i > 0 ? ", " : null}
-                          <Link
-                            href={localePath(locale, `/projects/${slug}`)}
-                            className="inline-flex min-h-8 items-center decoration-[var(--brand)] hover:text-[var(--on-panel)]"
-                            style={{ color: "var(--on-panel)" }}
-                          >
-                            {p.title}
-                          </Link>
-                        </span>
+                        <Fragment key={slug}>
+                          <span className="whitespace-nowrap">
+                            <Link
+                              href={localePath(locale, `/projects/${slug}`)}
+                              className="inline-block min-h-6 underline decoration-[var(--brand)] underline-offset-[3px] hover:text-[var(--on-panel)]"
+                              style={{ color: "var(--on-panel)" }}
+                            >
+                              {p.title}
+                            </Link>
+                            {last ? null : ","}
+                          </span>
+                          {last ? null : " "}
+                        </Fragment>
                       );
                     })}
                   </p>

@@ -51,3 +51,44 @@ for (const route of ["/projects", "/sv/projects"]) {
     }
   });
 }
+
+for (const route of ["/", "/sv"]) {
+  test(`capability grid shares rows across columns (${route})`, async ({ page }) => {
+    for (const [width, columns] of [[1440, 4], [1024, 4], [834, 2]] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const groups = await page.locator("section[aria-labelledby=ev] [data-ev-group]").evaluateAll((gs) =>
+        gs.map((g) => {
+          const top = (el: Element) => el.getBoundingClientRect().top;
+          return {
+            left: g.getBoundingClientRect().left,
+            width: g.getBoundingClientRect().width,
+            heading: top(g.querySelector("h3")!),
+            rows: [...g.querySelectorAll("h4")].map((h4) => {
+              const ps = h4.parentElement!.querySelectorAll("p");
+              return [top(h4.parentElement!), top(h4), top(ps[0]), top(ps[ps.length - 1])];
+            }),
+          };
+        }),
+      );
+      expect(groups).toHaveLength(4);
+      // Groups that share a grid row must align every boundary within 1px.
+      for (let band = 0; band < groups.length; band += columns) {
+        const row = groups.slice(band, band + columns);
+        for (const g of row) {
+          expect(Math.abs(g.width - row[0].width), `${route} ${width}px width`).toBeLessThanOrEqual(1);
+          expect(Math.abs(g.heading - row[0].heading), `${route} ${width}px heading`).toBeLessThanOrEqual(1);
+          g.rows.forEach((r, i) => r.forEach((v, j) => expect(Math.abs(v - row[0].rows[i][j]), `${route} ${width}px item ${i} part ${j}`).toBeLessThanOrEqual(1)));
+        }
+      }
+    }
+  });
+}
+
+test("capability grid keeps group-by-group reading order", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const order = await page.locator("section[aria-labelledby=ev] :is(h3, h4)").allTextContents();
+  expect(order.slice(0, 5)).toEqual(["Development", "Frontend", "Backend", "Full-stack", "Mobile"]);
+  expect(order[5]).toBe("Data & Security");
+});

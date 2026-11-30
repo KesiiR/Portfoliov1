@@ -10,7 +10,7 @@ export type EvidenceGroup = { title: L; items: EvidenceItem[] };
  */
 export const evidence: EvidenceGroup[] = [
   {
-    title: { en: "Build", sv: "Bygga" },
+    title: { en: "Development", sv: "Utveckling" },
     items: [
       {
         title: { en: "Frontend", sv: "Frontend" },
@@ -47,7 +47,7 @@ export const evidence: EvidenceGroup[] = [
     ],
   },
   {
-    title: { en: "Data and security", sv: "Data och säkerhet" },
+    title: { en: "Data & Security", sv: "Data & säkerhet" },
     items: [
       {
         title: { en: "Databases", sv: "Databaser" },
@@ -84,7 +84,7 @@ export const evidence: EvidenceGroup[] = [
     ],
   },
   {
-    title: { en: "Quality", sv: "Kvalitet" },
+    title: { en: "Quality & Operations", sv: "Kvalitet & drift" },
     items: [
       {
         title: { en: "Testing", sv: "Testning" },
@@ -121,7 +121,7 @@ export const evidence: EvidenceGroup[] = [
     ],
   },
   {
-    title: { en: "Product", sv: "Produkt" },
+    title: { en: "Product & AI", sv: "Produkt & AI" },
     items: [
       {
         title: { en: "AI integration", sv: "AI-integration" },

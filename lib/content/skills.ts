@@ -49,7 +49,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: { en: "Testing", sv: "Testning" },
-    skills: ["Playwright (E2E)", "Jest (unit and integration)"],
+    skills: ["Playwright (E2E)", "Jest and Vitest (unit and integration)"],
     work: ["IDi Profiling"],
     projects: ["practify", "routinekit", "vowenora", "ai-job-hunter"],
   },
@@ -69,7 +69,7 @@ export const skillGroups: SkillGroup[] = [
 
 /** Swedish display names for the few skills whose CV wording is Swedish. */
 export const skillLabelSv: Record<string, string> = {
-  "Jest (unit and integration)": "Jest (enhet och integration)",
+  "Jest and Vitest (unit and integration)": "Jest och Vitest (enhet och integration)",
   "Agile (Scrum)": "Agilt (Scrum)",
   "Code review": "Kodgranskning",
   "Accessibility (WCAG)": "Tillgänglighet (WCAG)",

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cvFiles } from "../lib/content/profile";
@@ -27,6 +28,39 @@ test.describe("CV files", () => {
       expect(res.headers()["content-type"]).toContain("application/pdf");
     });
   }
+});
+
+test.describe("CV privacy", () => {
+  /**
+   * SHA-256 of the sanitised public CVs as verified on 30 Nov 2026 by the
+   * privacy QA (cv-qa.py in the review folder, outside this repo): no phone
+   * number or driving licence in text, metadata or streams; four approved
+   * links; two pages; refreshed project selection. Replacing a PDF requires
+   * re-running that QA and updating these hashes deliberately.
+   */
+  const verified: Record<string, string> = {
+    "rebin-youssef-cv-en.pdf": "cf6af42873475c84887a1936b4eda3b0ad07b9c7e2b809ae2109e7c98382ccd7",
+    "rebin-youssef-cv-sv.pdf": "563ddf85089e07f9bf5d984c5d1f447f8b4464f3f3f79b378641b55d44b560ad",
+  };
+
+  test("public/cv holds exactly the two verified, sanitised PDFs", () => {
+    expect(fs.readdirSync("public/cv").sort()).toEqual(Object.keys(verified).sort());
+    for (const [file, hash] of Object.entries(verified)) {
+      const buf = fs.readFileSync(path.join("public/cv", file));
+      expect(createHash("sha256").update(buf).digest("hex"), `${file} changed without re-running the privacy QA`).toBe(hash);
+    }
+  });
+
+  test("the PDFs carry no phone link, author or licence wording in their metadata", () => {
+    for (const lang of ["en", "sv"] as const) {
+      // Object dictionaries only (info dictionary, link annotations); compressed streams are covered by the hash pin.
+      const dicts = fs.readFileSync(pdfPath(lang)).toString("latin1").replace(/stream[\s\S]*?endstream/g, "");
+      expect(dicts).not.toContain("tel:");
+      expect(dicts).not.toMatch(/\/Author\s*\((?!\))/);
+      expect(dicts).not.toMatch(/k(ö|\\366|o)rkort|licen[cs]e/i);
+      expect(dicts).toMatch(/\/Title \(Rebin Youssef (-|\\055) CV\)/);
+    }
+  });
 });
 
 test.describe("CV links follow the page language", () => {

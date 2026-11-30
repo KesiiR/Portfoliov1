@@ -19,6 +19,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
         email: `mailto:${site.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
         knowsLanguage: spokenLanguages.map((l) => l.name.en),
+        alumniOf: { "@type": "EducationalOrganization", name: "Folkhögskolan Göteborg" },
         knowsAbout: [
           "Full-stack development",
           "Frontend development",

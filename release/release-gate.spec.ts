@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { about, aiWorkflow, cvFiles, cvPublication, education, hero, timeline } from "../lib/content/profile";
+import { about, aiWorkflow, cvFiles, cvPublication, education, hero, timeline, wordingApprovals } from "../lib/content/profile";
 
 /**
  * Fails until every personal statement is confirmed by Rebin and public
@@ -17,6 +17,7 @@ test("no provisional personal content remains", () => {
   if (about.taught.provisional) open.push(`About: ${about.taught.note}`);
   for (const t of timeline) if (t.provisional) open.push(`Timeline "${t.org.en}": ${t.note}`);
   for (const e of education) if (e.provisional) open.push(`Education "${e.title.en}": ${e.note}`);
+  for (const [key, w] of Object.entries(wordingApprovals)) if (!w.approved) open.push(`${key}: ${w.note}`);
   expect(open, `\nProvisional items:\n- ${open.join("\n- ")}\n`).toEqual([]);
 });
 

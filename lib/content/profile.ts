@@ -48,8 +48,20 @@ export const cvFiles: { en: string | null; sv: string | null } = {
 };
 
 export const cvPublication = {
-  publicationApproved: false,
-  note: "Approve public distribution of both CV PDFs (phone number, driving licence, metadata) — see CV-PRIVACY-REVIEW.md.",
+  /** Approved by Rebin on 30 Nov 2026 for the sanitised versions only (no phone number, no driving licence). */
+  publicationApproved: true,
+  note: "Public CVs exclude the phone number and driving licence; the original private CV is never published.",
+};
+
+/**
+ * Wording that still needs Rebin's explicit approval. The release gate fails
+ * while any of these is false.
+ */
+export const wordingApprovals = {
+  projectContributions: {
+    approved: false,
+    note: "Approve the contribution and AI wording for all nine projects (FINAL-CONTENT-REVIEW.md §4).",
+  },
 };
 
 export const howIBuild: { title: L; body: L; provisional?: boolean; note?: string }[] = [
@@ -83,24 +95,24 @@ export const howIBuild: { title: L; body: L; provisional?: boolean; note?: strin
   },
 ];
 
-/** Shown under How I build. Wording chosen by Rebin (30 Nov 2026). */
+/** Shown under How I build, on the homepage and the About page. Pending Rebin's final approval. */
 export const aiWorkflow = {
   text: {
     en: "I use modern AI-assisted development tools as part of my engineering workflow, combining them with software architecture, code review, testing, debugging and continuous improvement.",
     sv: "Jag använder moderna AI-assisterade utvecklingsverktyg som en del av mitt arbetssätt, i kombination med systemarkitektur, kodgranskning, testning, felsökning och kontinuerlig förbättring.",
   },
-  provisional: false,
-  note: "",
+  provisional: true,
+  note: "Approve the general AI-assisted development statement and its place under How I build.",
 };
 
 export const about = {
   lead: {
     text: {
       en: "I build complete products, and I start with the person who will use them.",
-      sv: "Jag bygger kompletta produkter, och jag börjar med den som ska använda dem.",
+      sv: "Jag bygger kompletta produkter och börjar med den som ska använda dem.",
     },
     provisional: true,
-    note: "New lead written from your direction (the old one implied software came after youth work). Approve or edit.",
+    note: "Approve the About lead (FINAL-CONTENT-REVIEW.md §3).",
   },
   paragraphs: [
     {
@@ -108,8 +120,12 @@ export const about = {
       sv: "Jag är fullstack- och produktutvecklare med erfarenhet av konsultuppdrag, agila team och egna produkter. Jag arbetar med hela kedjan: idé, design och arkitektur, och sedan frontend, backend, databaser, testning och driftsättning.",
     },
     {
-      en: "My first consulting assignment, part-time at Greativ Innovation Group from 2019 to 2020, was a web platform that connects people with legal professionals across Sweden. I worked on both frontend and backend, including a search engine for finding lawyers by area of law, location and language. Now I’m a consultant at IDi Profiling in Stockholm, where I started as an intern: React and TypeScript in the frontend, C#/.NET in the backend, automated tests and PostgreSQL migrations, delivered in sprints.",
-      sv: "Mitt första konsultuppdrag, på deltid hos Greativ Innovation Group 2019–2020, var en webbplattform som kopplar ihop privatpersoner med jurister i hela Sverige. Jag arbetade med både frontend och backend, bland annat en sökmotor där man hittar advokater utifrån rättsområde, ort och språk. Nu är jag konsult på IDi Profiling i Stockholm, där jag började som LIA-praktikant: React och TypeScript i frontend, C#/.NET i backend, automatiserade tester och PostgreSQL-migreringar, levererat i sprintar.",
+      en: "I started with software consulting in 2019. Part-time at Greativ Innovation Group, I built frontend and backend for a web platform that connects people with legal professionals across Sweden, including its search for lawyers by area of law, location and language.",
+      sv: "Jag började med konsultuppdrag 2019. På deltid hos Greativ Innovation Group byggde jag frontend och backend för en webbplattform som kopplar ihop privatpersoner med jurister i hela Sverige, bland annat sökningen efter advokater utifrån rättsområde, ort och språk.",
+    },
+    {
+      en: "From 2024 to 2026 I trained as a frontend developer and earned a higher vocational diploma. I did my internship at IDi Profiling in Stockholm, where I now work as a consultant: React and TypeScript in the frontend, C#/.NET in the backend, automated tests and PostgreSQL migrations, delivered in sprints.",
+      sv: "2024–2026 utbildade jag mig till frontendutvecklare och tog yrkeshögskoleexamen. Min LIA gjorde jag på IDi Profiling i Stockholm, där jag nu arbetar som konsult: React och TypeScript i frontend, C#/.NET i backend, automatiserade tester och PostgreSQL-migreringar, levererat i sprintar.",
     },
     {
       en: "From 2019 to 2024 I also worked with young people in Eskilstuna, in schools, youth centres and outreach. It taught me to listen before I build, and it is the reason Checkin exists.",
@@ -270,8 +286,8 @@ export const education: EducationEntry[] = [
       en: "Two-year post-secondary programme in frontend and web development, including an internship (LIA) at IDi Profiling.",
       sv: "Tvåårig eftergymnasial utbildning inom frontend- och webbutveckling, med LIA på IDi Profiling.",
     },
-    provisional: true,
-    note: "Confirm the school's official name as it appears on the diploma (earlier repository names hinted at a different provider).",
+    provisional: false,
+    note: "School name and awarded diploma confirmed by Rebin (30 Nov 2026).",
   },
 ];
 

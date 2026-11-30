@@ -1,0 +1,1055 @@
+{
+  "ai-job-hunter/cover": {
+    "id": "ai-job-hunter/cover",
+    "src": "/images/projects/ai-job-hunter/cover.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Job Hunter dashboard: today's top matches from fixture jobs, each with a 0-100 match score, matched skills and fit label",
+      "sv": "Översikten i Job Hunter: dagens bästa matchningar från testjobb, var och en med 0–100 poäng, matchade kompetenser och passform."
+    },
+    "caption": {
+      "en": "Daily top matches with transparent 0-100 scores",
+      "sv": "Dagens bästa matchningar med tydliga poäng 0–100"
+    },
+    "translated": true,
+    "frameLabel": "AI Job Hunter · synthetic data"
+  },
+  "ai-job-hunter/cv": {
+    "id": "ai-job-hunter/cv",
+    "src": "/images/projects/ai-job-hunter/cv.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "English master CV page built from a Swedish source CV: English/Swedish toggle, parts still to translate, optional AI step",
+      "sv": "Sidan för engelskt grund-CV byggt från ett svenskt CV: växling engelska/svenska, delar kvar att översätta och ett valfritt AI-steg."
+    },
+    "caption": {
+      "en": "Swedish CV in, English master CV out, reviewed part by part",
+      "sv": "Svenskt CV in, engelskt grund-CV ut, granskat del för del"
+    },
+    "translated": true,
+    "frameLabel": "AI Job Hunter · synthetic data"
+  },
+  "ai-job-hunter/job-detail": {
+    "id": "ai-job-hunter/job-detail",
+    "src": "/images/projects/ai-job-hunter/job-detail.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Job detail with a 94/100 score ring, strengths and gaps, and a weighted breakdown of how the match was calculated",
+      "sv": "Jobbdetalj med 94/100 i en poängring, styrkor och luckor och en viktad uppdelning av hur matchningen räknades fram."
+    },
+    "caption": {
+      "en": "Why a job matches: strengths, gaps and weighted breakdown",
+      "sv": "Varför ett jobb matchar: styrkor, luckor och viktning"
+    },
+    "translated": true,
+    "frameLabel": "AI Job Hunter · synthetic data"
+  },
+  "ai-job-hunter/settings": {
+    "id": "ai-job-hunter/settings",
+    "src": "/images/projects/ai-job-hunter/settings.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Settings for search keywords, target roles, scoring weights and the cron schedule for automatic job discovery",
+      "sv": "Inställningar för sökord, målroller, viktning av poäng och schemat för automatisk jobbsökning."
+    },
+    "caption": {
+      "en": "Search, scoring weights and automation schedule",
+      "sv": "Sökning, viktning och automatiskt schema"
+    },
+    "translated": true,
+    "frameLabel": "AI Job Hunter · synthetic data"
+  },
+  "aura-budget/activity": {
+    "id": "aura-budget/activity",
+    "src": "/images/projects/aura-budget/activity.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura activity list: searchable transactions grouped by day with category filter chips, category icons and amounts in kronor",
+      "sv": "Aura aktivitet: sökbara transaktioner grupperade per dag med kategorifilter, ikoner och belopp i kronor."
+    },
+    "caption": {
+      "en": "Activity: transactions grouped by day, searchable and filterable by category",
+      "sv": "Aktivitet: transaktioner per dag, sökbara och filtrerbara per kategori."
+    },
+    "translated": true
+  },
+  "aura-budget/budget": {
+    "id": "aura-budget/budget",
+    "src": "/images/projects/aura-budget/budget.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura budget tab: safe-to-spend 3 010 kr, savings goals summary and category budgets with On track / Close to limit status pills",
+      "sv": "Aura budget: 3 010 kr säkert att spendera, sammanfattning av sparmål och kategoribudgetar med statusen I fas eller Nära gränsen."
+    },
+    "caption": {
+      "en": "Budget: safe-to-spend, savings goals and per-category budgets with status",
+      "sv": "Budget: säkert att spendera, sparmål och budget per kategori med status."
+    },
+    "translated": true
+  },
+  "aura-budget/cover": {
+    "id": "aura-budget/cover",
+    "src": "/images/projects/aura-budget/cover.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura home screen: 10 370 kr left to spend in September, income/spent/saved tiles, cumulative spending chart vs August and an insight card",
+      "sv": "Aura startsida: 10 370 kr kvar att spendera i september, rutor för inkomst, utgifter och sparat, ett diagram mot augusti och en insikt."
+    },
+    "caption": {
+      "en": "Home: what is left this month, spending pace vs last month, one plain-language insight",
+      "sv": "Start: vad som är kvar i månaden, takten mot förra månaden och en insikt i klartext."
+    },
+    "translated": true
+  },
+  "aura-budget/goals": {
+    "id": "aura-budget/goals",
+    "src": "/images/projects/aura-budget/goals.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura savings goals: 33 300 kr saved across Christmas, Emergency fund and Vacation goals, each with progress bar and forecast",
+      "sv": "Aura sparmål: 33 300 kr sparat mot målen Jul, Buffert och Semester, vart och ett med förloppsstapel och prognos."
+    },
+    "caption": {
+      "en": "Savings goals with progress, plan status and a forecast completion month",
+      "sv": "Sparmål med förlopp, planstatus och prognos för när målet nås."
+    },
+    "translated": true
+  },
+  "aura-budget/merchant-rule-offer": {
+    "id": "aura-budget/merchant-rule-offer",
+    "src": "/images/projects/aura-budget/merchant-rule-offer.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura category screen after recategorizing an Espresso House purchase: offer to always categorize the merchant as Other, Always / Not now",
+      "sv": "Aura efter att ett köp på Espresso House kategoriserats om: förslag att alltid kategorisera butiken som Övrigt, Alltid eller Inte nu."
+    },
+    "caption": {
+      "en": "Manual categorization, then an explicit offer to create a merchant rule",
+      "sv": "Manuell kategorisering, sedan ett tydligt förslag om butiksregel."
+    },
+    "translated": true
+  },
+  "aura-budget/monthly-report": {
+    "id": "aura-budget/monthly-report",
+    "src": "/images/projects/aura-budget/monthly-report.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Aura September report: headline \"A calmer month for your money\", income/spent/saved and story tiles for what went well and what to watch",
+      "sv": "Aura månadsrapport för september: rubriken ”En lugnare månad för din ekonomi”, inkomst, utgifter, sparat och vad som gick bra."
+    },
+    "caption": {
+      "en": "Monthly report: a short story of the month generated from the shared finance engine",
+      "sv": "Månadsrapport: en kort berättelse om månaden från den gemensamma ekonomimotorn."
+    },
+    "translated": true
+  },
+  "autopilot-reels/calendar": {
+    "id": "autopilot-reels/calendar",
+    "src": "/images/projects/autopilot-reels/calendar.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Week calendar of publish slots: one ready video on Tuesday 09:00 for YouTube and Instagram, other slots empty",
+      "sv": "Veckokalender med publiceringsluckor: en färdig video tisdag 09:00 för YouTube och Instagram, övriga luckor tomma."
+    },
+    "caption": {
+      "en": "Publishing calendar by slot and platform",
+      "sv": "Publiceringskalender per lucka och plattform"
+    },
+    "translated": true,
+    "frameLabel": "AutopilotReels · local, fake providers"
+  },
+  "autopilot-reels/cover": {
+    "id": "autopilot-reels/cover",
+    "src": "/images/projects/autopilot-reels/cover.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "AutopilotReels control center: autopilot running, one video ready to publish, next publication and production run, paid generation off",
+      "sv": "AutopilotReels kontrollpanel: autopiloten igång, en video redo att publicera, nästa publicering och körning, betald generering avstängd."
+    },
+    "caption": {
+      "en": "Control center: what runs, what publishes next",
+      "sv": "Kontrollpanelen: vad som körs och vad som publiceras härnäst"
+    },
+    "translated": true,
+    "frameLabel": "AutopilotReels · local, fake providers"
+  },
+  "autopilot-reels/preview": {
+    "id": "autopilot-reels/preview",
+    "src": "/images/projects/autopilot-reels/preview.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Video detail with the locally rendered 9:16 MP4 paused at an animated caption, beside its specs (1080x1920, 36.8s)",
+      "sv": "Videodetalj med den lokalt renderade MP4-filen i 9:16 pausad på en animerad undertext, bredvid specifikationen 1080×1920, 36,8 s."
+    },
+    "caption": {
+      "en": "Rendered 9:16 short with animated captions",
+      "sv": "Renderad kortvideo i 9:16 med animerade undertexter"
+    },
+    "translated": true,
+    "frameLabel": "AutopilotReels · local, fake providers"
+  },
+  "autopilot-reels/series": {
+    "id": "autopilot-reels/series",
+    "src": "/images/projects/autopilot-reels/series.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Series settings with an art-style picker of preview images, Comic selected, plus image provider and animated hook options",
+      "sv": "Serieinställningar med en väljare för bildstil med förhandsbilder, Comic vald, samt val av bildleverantör och animerad inledning."
+    },
+    "caption": {
+      "en": "Series art-style picker drives every video's visuals",
+      "sv": "Seriens bildstil styr varje videos utseende"
+    },
+    "translated": true,
+    "frameLabel": "AutopilotReels · local, fake providers"
+  },
+  "autopilot-reels/workflow": {
+    "id": "autopilot-reels/workflow",
+    "src": "/images/projects/autopilot-reels/workflow.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Video detail showing all ten production stages completed and a timestamped production history of each pipeline step",
+      "sv": "Videodetalj där alla tio produktionssteg är klara och en tidsstämplad historik visar varje steg i pipelinen."
+    },
+    "caption": {
+      "en": "Ten-stage pipeline with a full production history",
+      "sv": "Pipeline i tio steg med full produktionshistorik"
+    },
+    "translated": true,
+    "frameLabel": "AutopilotReels · local, fake providers"
+  },
+  "checkin/cover": {
+    "id": "checkin/cover",
+    "src": "/images/projects/checkin/cover.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Checkin map on a phone: MapLibre map with rhythm-coloured place pins showing days since visit, and a \"next place\" card for an overdue square",
+      "sv": "checkin-kartan i mobilen: MapLibre-karta med platsnålar färgade efter dagar sedan besök och ett kort för nästa försenade plats."
+    },
+    "caption": {
+      "en": "Map: every place coloured by its visit rhythm, with the most overdue place surfaced",
+      "sv": "Kartan: varje plats färgad efter besöksrytm, mest försenad plats överst."
+    },
+    "translated": true
+  },
+  "checkin/more-team": {
+    "id": "checkin/more-team",
+    "src": "/images/projects/checkin/more-team.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Checkin \"Mer\" screen for a coordinator: role, teammates on shift, shift toggle, and links to assistant, alerts, report and add place",
+      "sv": "checkins Mer-vy för en samordnare: roll, kollegor i tjänst, växel för pass och länkar till assistent, larm, rapport och ny plats."
+    },
+    "caption": {
+      "en": "Team presence is a simple on-shift flag, never a location; coordinator tools below",
+      "sv": "Teamnärvaro är en enkel i tjänst-flagga, aldrig en position."
+    },
+    "translated": true
+  },
+  "checkin/place-detail": {
+    "id": "checkin/place-detail",
+    "src": "/images/projects/checkin/place-detail.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Checkin place sheet for an overdue square: status, note field, add photo, Check in and Observation buttons, rhythm controls and history",
+      "sv": "checkin platsvy för ett försenat torg: status, anteckning, lägg till foto, knapparna Checka in och Observation, rytm och historik."
+    },
+    "caption": {
+      "en": "Place sheet: check in or log an observation, adjust rhythm, see the immutable history",
+      "sv": "Platsvyn: checka in eller logga en observation och se historiken."
+    },
+    "translated": true
+  },
+  "checkin/place-list": {
+    "id": "checkin/place-list",
+    "src": "/images/projects/checkin/place-list.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Checkin place list: status filter chips (overdue, due soon, recent, paused), search and area filter, cards with status bars",
+      "sv": "checkin platslista: statusfilter (försenad, snart, nyligen, pausad), sökning och områdesfilter, kort med statusstaplar."
+    },
+    "caption": {
+      "en": "List view: filter places by status and area, status always paired with a text label",
+      "sv": "Listvy: filtrera på status och område, status alltid med text."
+    },
+    "translated": true
+  },
+  "checkin/realtime-teammate-checkin": {
+    "id": "checkin/realtime-teammate-checkin",
+    "src": "/images/projects/checkin/realtime-teammate-checkin.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Checkin map after a teammate checks in from another session: toast \"Amira K. checkade in på Skateparken\" and pins turned green",
+      "sv": "checkin-kartan efter att en kollega checkat in från en annan session: notisen ”Amira K. checkade in på Skateparken” och gröna nålar."
+    },
+    "caption": {
+      "en": "Live over SignalR: a teammate's check-in updates everyone's map and shows a toast",
+      "sv": "Live via SignalR: en kollegas incheckning uppdaterar allas kartor."
+    },
+    "translated": true
+  },
+  "checkin/report-desktop": {
+    "id": "checkin/report-desktop",
+    "src": "/images/projects/checkin/report-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Checkin coordinator report on desktop: 30-day check-ins and observations, share of places with activity, and visits per place bars",
+      "sv": "checkins rapport för samordnare på datorn: incheckningar och observationer senaste 30 dagarna, andel platser med aktivitet och besök per plats."
+    },
+    "caption": {
+      "en": "Coordinator report aggregated server-side: check-ins, observations, visits per place",
+      "sv": "Samordnarens rapport, sammanställd på servern."
+    },
+    "translated": true,
+    "frameLabel": "checkin · local demo"
+  },
+  "practify/application-timeline": {
+    "id": "practify/application-timeline",
+    "src": "/images/projects/practify/application-timeline.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Application detail: interview proposal with confirm/decline and a timeline from submitted to review, interview and proposed time.",
+      "sv": "Ansökningsdetalj: intervjuförslag med bekräfta och avböj och en tidslinje från skickad till granskning, intervju och föreslagen tid."
+    },
+    "caption": {
+      "en": "Every status change lands on the student's application timeline.",
+      "sv": "Varje statusändring hamnar på studentens tidslinje."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "practify/coordinator-class": {
+    "id": "practify/coordinator-class",
+    "src": "/images/projects/practify/coordinator-class.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Coordinator view of a class: status filters, a bulletin board, and a table of students with placement state, applications and meetings.",
+      "sv": "Utbildningsledarens klassvy: statusfilter, en anslagstavla och en tabell med studenter, praktikstatus, ansökningar och möten."
+    },
+    "caption": {
+      "en": "Coordinators see who has a placement, who is interviewing and who needs help.",
+      "sv": "Utbildningsledaren ser vem som har plats, vem som är på intervju och vem som behöver hjälp."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "practify/employer-applicants": {
+    "id": "practify/employer-applicants",
+    "src": "/images/projects/practify/employer-applicants.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Employer candidate board with columns New, In review, Interview, Ready for agreement/placed and Closed, each card showing skill match.",
+      "sv": "Arbetsgivarens kandidattavla med kolumnerna Nya, Under granskning, Intervju, Redo för avtal och Avslutade, där varje kort visar kompetensmatchning."
+    },
+    "caption": {
+      "en": "Employers move applicants through a pipeline with skill-match hints.",
+      "sv": "Arbetsgivare flyttar sökande genom ett flöde med matchningstips."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "practify/home-desktop": {
+    "id": "practify/home-desktop",
+    "src": "/images/projects/practify/home-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Practify landing page: headline 'Din första riktiga praktik.', a search bar for role, location and industry, and popular industry chips.",
+      "sv": "Practifys startsida: rubriken ”Din första riktiga praktik.”, ett sökfält för yrke, ort och bransch och populära branscher."
+    },
+    "caption": {
+      "en": "Practify's public landing page: search placements without logging in.",
+      "sv": "Practifys publika startsida: sök platser utan att logga in."
+    },
+    "translated": true,
+    "frameLabel": "practify.se/"
+  },
+  "practify/home-mobile": {
+    "id": "practify/home-mobile",
+    "src": "/images/projects/practify/home-mobile.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Practify landing page on a phone: large headline, stacked search fields with a 'Sök praktik' button, and industry chips.",
+      "sv": "Practifys startsida i mobilen: stor rubrik, sökfält under varandra med en Sök praktik-knapp och branschknappar."
+    },
+    "caption": {
+      "en": "The landing page on mobile: the search form stacks into one column.",
+      "sv": "Startsidan i mobilen: sökformuläret blir en kolumn."
+    },
+    "translated": true
+  },
+  "practify/lia-desktop": {
+    "id": "practify/lia-desktop",
+    "src": "/images/projects/practify/lia-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Practify placement search: filters for keyword, location, industry and placement type, a week picker, and the first placement cards.",
+      "sv": "Practifys platssökning: filter för sökord, ort, bransch och typ av praktik, en veckoväljare och de första platskorten."
+    },
+    "caption": {
+      "en": "Public placement search with filters and a LIA-week picker.",
+      "sv": "Publik platssökning med filter och veckoväljare för LIA."
+    },
+    "translated": true,
+    "frameLabel": "practify.se/lia"
+  },
+  "practify/logbook": {
+    "id": "practify/logbook",
+    "src": "/images/projects/practify/logbook.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Student logbook: week strip, two dated entries, one with an expanded comment from the coordinator, and a new-entry form.",
+      "sv": "Studentens loggbok: veckoremsa, två daterade inlägg, ett med utbildningsledarens kommentar utfälld, och ett formulär för nytt inlägg."
+    },
+    "caption": {
+      "en": "Daily logbook during LIA, with feedback from the coordinator.",
+      "sv": "Loggbok under LIA, med återkoppling från utbildningsledaren."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "practify/matching": {
+    "id": "practify/matching",
+    "src": "/images/projects/practify/matching.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Student search with a placement open: 'Matchning mot din profil' rates skills, education, LIA period and location, marked 'Stark matchning'.",
+      "sv": "Studentsökning med en plats öppen: ”Matchning mot din profil” bedömer kompetens, utbildning, LIA-period och ort, markerad ”Stark matchning”."
+    },
+    "caption": {
+      "en": "Explainable matching: one verdict per factor, no opaque percentage.",
+      "sv": "Förklarad matchning: ett omdöme per faktor, ingen svårtolkad procentsats."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "practify/student-dashboard": {
+    "id": "practify/student-dashboard",
+    "src": "/images/projects/practify/student-dashboard.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Student dashboard: pending interview proposal banner, application statuses with mini timelines, LIA period weeks and profile checklist.",
+      "sv": "Studentens översikt: banner om intervjuförslag, ansökningsstatus med små tidslinjer, LIA-veckor och checklista för profilen."
+    },
+    "caption": {
+      "en": "Student home: next action first, then applications, LIA period and profile.",
+      "sv": "Studentens startsida: nästa steg först, sedan ansökningar, LIA-period och profil."
+    },
+    "translated": true,
+    "frameLabel": "Practify · local test data"
+  },
+  "routinekit/activity-select-sv": {
+    "id": "routinekit/activity-select-sv",
+    "src": "/images/projects/routinekit/activity-select-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit activity editor in Swedish: a name field, picture search, category filters and a grid of pictograms.",
+      "sv": "RoutineKit, aktivitetsredigering på svenska: namnfält, bildsökning, kategorifilter och ett rutnät med piktogram."
+    },
+    "caption": {
+      "en": "Pick one of 57 hand-drawn pictograms by search or category.",
+      "sv": "Välj ett av 57 egna piktogram via sökning eller kategori."
+    },
+    "translated": true
+  },
+  "routinekit/current-step-en": {
+    "id": "routinekit/current-step-en",
+    "src": "/images/projects/routinekit/current-step-en.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit My schedule in English: a large Now card showing Wake up, a Done button, and Breakfast as Next.",
+      "sv": "RoutineKit, Mitt schema på engelska: ett stort Nu-kort med Wake up, en Done-knapp och Breakfast som nästa aktivitet."
+    },
+    "caption": {
+      "en": "The view for the individual: one big Now card, one Done button.",
+      "sv": "Vyn för brukaren: ett stort Nu-kort och en Klar-knapp."
+    },
+    "translated": true
+  },
+  "routinekit/current-step-sv": {
+    "id": "routinekit/current-step-sv",
+    "src": "/images/projects/routinekit/current-step-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit Mitt schema in Swedish: a large Nu card showing Vakna, a Klar button, and Toalett as the next activity.",
+      "sv": "RoutineKit, Mitt schema på svenska: ett stort Nu-kort med Vakna, en Klar-knapp och Toalett som nästa aktivitet."
+    },
+    "caption": {
+      "en": "My schedule in Swedish: Now, Done and Next.",
+      "sv": "Mitt schema: Nu, Klar och Sedan."
+    },
+    "translated": true
+  },
+  "routinekit/daily-overview-sv": {
+    "id": "routinekit/daily-overview-sv",
+    "src": "/images/projects/routinekit/daily-overview-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit whole-day view in Swedish: the current activity on top with a Klar button and the rest of the day listed below.",
+      "sv": "RoutineKit, hela dagen på svenska: aktuell aktivitet överst med en Klar-knapp och resten av dagen listad nedanför."
+    },
+    "caption": {
+      "en": "Whole-day mode in Swedish: the current step first, the rest of the day below.",
+      "sv": "Läget Hela dagen: det aktuella steget först, resten av dagen under."
+    },
+    "translated": true
+  },
+  "routinekit/onboarding-template-en": {
+    "id": "routinekit/onboarding-template-en",
+    "src": "/images/projects/routinekit/onboarding-template-en.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit onboarding in English: choosing a starting schedule, with School day selected and its activities previewed.",
+      "sv": "RoutineKit, guidad start på engelska: val av schema att börja med, där Skoldag är vald och dess aktiviteter visas."
+    },
+    "caption": {
+      "en": "Step 4: start from a ready-made day or an empty one.",
+      "sv": "Steg 4: börja från en färdig dag eller en tom."
+    },
+    "translated": true
+  },
+  "routinekit/onboarding-welcome-en": {
+    "id": "routinekit/onboarding-welcome-en",
+    "src": "/images/projects/routinekit/onboarding-welcome-en.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit welcome screen in English: step 1 of 5, a Get started button, language choice and an example-data option.",
+      "sv": "RoutineKit, välkomstskärm på engelska: steg 1 av 5, en Get started-knapp, språkval och ett val för exempeldata."
+    },
+    "caption": {
+      "en": "Onboarding opens in the phone language; no account needed.",
+      "sv": "Starten öppnar på telefonens språk; inget konto behövs."
+    },
+    "translated": true
+  },
+  "routinekit/onboarding-welcome-sv": {
+    "id": "routinekit/onboarding-welcome-sv",
+    "src": "/images/projects/routinekit/onboarding-welcome-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit welcome screen in Swedish: step 1 of 5 with Kom igång, a language choice and Utforska med exempeldata.",
+      "sv": "RoutineKit, välkomstskärm på svenska: steg 1 av 5 med Kom igång, språkval och Utforska med exempeldata."
+    },
+    "caption": {
+      "en": "Welcome: offline, no account, everything stays on the device.",
+      "sv": "Välkommen: offline, inget konto, allt stannar i telefonen."
+    },
+    "translated": true
+  },
+  "routinekit/profiles-sv": {
+    "id": "routinekit/profiles-sv",
+    "src": "/images/projects/routinekit/profiles-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit profiles screen in Swedish: the active profile Sam and a form creating a new profile named Kim with a star avatar.",
+      "sv": "RoutineKit, profiler på svenska: den aktiva profilen Sam och ett formulär som skapar en ny profil Kim med en stjärna som avatar."
+    },
+    "caption": {
+      "en": "Profiles: one schedule per person, nickname only.",
+      "sv": "Profiler: ett schema per person, bara ett smeknamn."
+    },
+    "translated": true
+  },
+  "routinekit/row-menu-en": {
+    "id": "routinekit/row-menu-en",
+    "src": "/images/projects/routinekit/row-menu-en.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit row menu in English for Wake up: Edit, Move up (disabled), Move down, Skip today, Remove and Close.",
+      "sv": "RoutineKit, radmeny på engelska för Wake up: Edit, Move up (inaktiv), Move down, Skip today, Remove och Close."
+    },
+    "caption": {
+      "en": "Every row action, two taps away.",
+      "sv": "Alla radåtgärder, två tryck bort."
+    },
+    "translated": true
+  },
+  "routinekit/row-menu-sv": {
+    "id": "routinekit/row-menu-sv",
+    "src": "/images/projects/routinekit/row-menu-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit row menu in Swedish for Frukost: Ändra, Flytta upp, Flytta ner, Hoppa över idag, Ta bort and Stäng.",
+      "sv": "RoutineKit, radmeny på svenska för Frukost: Ändra, Flytta upp, Flytta ner, Hoppa över idag, Ta bort och Stäng."
+    },
+    "caption": {
+      "en": "Every row action, two taps away (Swedish interface).",
+      "sv": "Radmenyn på svenska."
+    },
+    "translated": true
+  },
+  "routinekit/settings-security-sv": {
+    "id": "routinekit/settings-security-sv",
+    "src": "/images/projects/routinekit/settings-security-sv.webp",
+    "width": 1080,
+    "height": 2275,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit settings in Swedish explaining PIN hashing with PBKDF2-SHA256 and on-device SQLCipher database encryption.",
+      "sv": "RoutineKit, inställningar på svenska som förklarar PIN-hashning med PBKDF2-SHA256 och SQLCipher-kryptering av databasen i telefonen."
+    },
+    "caption": {
+      "en": "Security explained in plain Swedish inside the app.",
+      "sv": "Säkerheten förklarad på enkel svenska i appen."
+    },
+    "translated": true
+  },
+  "routinekit/staff-dashboard-en": {
+    "id": "routinekit/staff-dashboard-en",
+    "src": "/images/projects/routinekit/staff-dashboard-en.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit Planning view in English: day navigation, an Add activity button and the first activity rows for Robin.",
+      "sv": "RoutineKit, planeringsvyn på engelska: dagsnavigering, en knapp för att lägga till aktivitet och de första aktiviteterna för Robin."
+    },
+    "caption": {
+      "en": "Planning view, where an adult plans the day behind a PIN.",
+      "sv": "Planeringsvyn, där en vuxen planerar dagen bakom en PIN-kod."
+    },
+    "translated": true
+  },
+  "routinekit/staff-dashboard-sv": {
+    "id": "routinekit/staff-dashboard-sv",
+    "src": "/images/projects/routinekit/staff-dashboard-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit Planeringsvy in Swedish: schedule for Sam with day navigation, Lägg till aktivitet and activity rows.",
+      "sv": "RoutineKit, Planeringsvy på svenska: schema för Sam med dagsnavigering, Lägg till aktivitet och aktivitetsrader."
+    },
+    "caption": {
+      "en": "Planning view in Swedish: plan the day, then lock it.",
+      "sv": "Planeringsvyn: planera dagen, lås den sedan."
+    },
+    "translated": true
+  },
+  "routinekit/symbol-contact-sheet": {
+    "id": "routinekit/symbol-contact-sheet",
+    "src": "/images/projects/routinekit/symbol-contact-sheet.webp",
+    "width": 900,
+    "height": 1266,
+    "kind": "plain",
+    "alt": {
+      "en": "Grid of 57 RoutineKit line pictograms, each at two sizes with Swedish and English labels, from Frukost to Vakna.",
+      "sv": "Rutnät med RoutineKits 57 piktogram i två storlekar med svenska och engelska etiketter, från Frukost till Vakna."
+    },
+    "caption": {
+      "en": "All 57 pictograms: one stroke, one grid, sv and en labels.",
+      "sv": "Alla 57 piktogram: samma linje, samma rutnät, svenska och engelska etiketter."
+    },
+    "translated": true
+  },
+  "routinekit/templates-sv": {
+    "id": "routinekit/templates-sv",
+    "src": "/images/projects/routinekit/templates-sv.webp",
+    "width": 540,
+    "height": 1138,
+    "kind": "mobile",
+    "alt": {
+      "en": "RoutineKit templates in Swedish: no saved templates yet and a ready-made morning routine with its activities.",
+      "sv": "RoutineKit, mallar på svenska: inga sparade mallar ännu och en färdig morgonrutin med sina aktiviteter."
+    },
+    "caption": {
+      "en": "Ten ready-made templates, copied into the profile.",
+      "sv": "Tio färdiga mallar som kopieras in i profilen."
+    },
+    "translated": true
+  },
+  "technova-rag/chat-ui": {
+    "id": "technova-rag/chat-ui",
+    "src": "/images/projects/technova-rag/chat-ui.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "TechNova support chat start screen in Swedish: welcome heading, four topic cards, three suggested questions and a message box.",
+      "sv": "TechNovas supportchatt på svenska innan första frågan: välkomstrubrik, fyra ämneskort, tre förslag på frågor och en meddelanderuta."
+    },
+    "caption": {
+      "en": "The chat start screen (the backend was not running for this capture)",
+      "sv": "Chattens startvy (backend kördes inte vid fotograferingen)"
+    },
+    "translated": true,
+    "frameLabel": "TechNova · local"
+  },
+  "vowenora/album": {
+    "id": "vowenora/album",
+    "src": "/images/projects/vowenora/album.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Memories album overview: monogram cover, photo/video/greeting counters, storage meter and empty-state prompt.",
+      "sv": "Översikt över minnesalbumet: monogram som omslag, räknare för bilder, filmer och hälsningar, lagringsmätare och en tom vy."
+    },
+    "caption": {
+      "en": "Private Memories album, waiting for guests",
+      "sv": "Privat minnesalbum som väntar på gästerna"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/builder": {
+    "id": "vowenora/builder",
+    "src": "/images/projects/vowenora/builder.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Website builder with a wedding-info form on the left and a live desktop/mobile preview of the site on the right.",
+      "sv": "Hemsidebyggaren med ett formulär för bröllopsuppgifter till vänster och en levande förhandsvisning för dator och mobil till höger."
+    },
+    "caption": {
+      "en": "Website builder with live preview",
+      "sv": "Hemsidebyggare med levande förhandsvisning"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/collection-01": {
+    "id": "vowenora/collection-01",
+    "src": "/images/projects/vowenora/collection-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "kind": "plain",
+    "alt": {
+      "en": "Real rendering of the Champagne Luxury collection wedding website for fictional sample couple Selma & Emir, 4:5 crop.",
+      "sv": "Riktig rendering av kollektionen Champagne Luxury för det påhittade exempelparet Selma och Emir."
+    },
+    "caption": {
+      "en": "Champagne Luxury",
+      "sv": "Champagne Luxury"
+    },
+    "translated": true
+  },
+  "vowenora/collection-06": {
+    "id": "vowenora/collection-06",
+    "src": "/images/projects/vowenora/collection-06.webp",
+    "width": 1440,
+    "height": 1800,
+    "kind": "plain",
+    "alt": {
+      "en": "Real rendering of the Royal Emerald collection wedding website for fictional sample couple Selma & Emir, 4:5 crop.",
+      "sv": "Riktig rendering av kollektionen Royal Emerald för det påhittade exempelparet Selma och Emir."
+    },
+    "caption": {
+      "en": "Royal Emerald",
+      "sv": "Royal Emerald"
+    },
+    "translated": true
+  },
+  "vowenora/collection-07": {
+    "id": "vowenora/collection-07",
+    "src": "/images/projects/vowenora/collection-07.webp",
+    "width": 1440,
+    "height": 1800,
+    "kind": "plain",
+    "alt": {
+      "en": "Real rendering of the Mediterranean Dream collection wedding website for fictional sample couple Selma & Emir, 4:5 crop.",
+      "sv": "Riktig rendering av kollektionen Mediterranean Dream för det påhittade exempelparet Selma och Emir."
+    },
+    "caption": {
+      "en": "Mediterranean Dream",
+      "sv": "Mediterranean Dream"
+    },
+    "translated": true
+  },
+  "vowenora/collection-08": {
+    "id": "vowenora/collection-08",
+    "src": "/images/projects/vowenora/collection-08.webp",
+    "width": 1440,
+    "height": 1800,
+    "kind": "plain",
+    "alt": {
+      "en": "Real rendering of the Bohemian Sunset collection wedding website for fictional sample couple Selma & Emir, 4:5 crop.",
+      "sv": "Riktig rendering av kollektionen Bohemian Sunset för det påhittade exempelparet Selma och Emir."
+    },
+    "caption": {
+      "en": "Bohemian Sunset",
+      "sv": "Bohemian Sunset"
+    },
+    "translated": true
+  },
+  "vowenora/collection-10": {
+    "id": "vowenora/collection-10",
+    "src": "/images/projects/vowenora/collection-10.webp",
+    "width": 1440,
+    "height": 1800,
+    "kind": "plain",
+    "alt": {
+      "en": "Real rendering of the Velvet Love collection wedding website for fictional sample couple Selma & Emir, 4:5 crop.",
+      "sv": "Riktig rendering av kollektionen Velvet Love för det påhittade exempelparet Selma och Emir."
+    },
+    "caption": {
+      "en": "Velvet Love",
+      "sv": "Velvet Love"
+    },
+    "translated": true
+  },
+  "vowenora/collections": {
+    "id": "vowenora/collections",
+    "src": "/images/projects/vowenora/collections.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Vowenora themes page listing ten collections, with Champagne Luxury and its accent colour swatches beside a live preview.",
+      "sv": "Vowenoras temasida med tio kollektioner, där Champagne Luxury och dess accentfärger visas bredvid en förhandsvisning."
+    },
+    "caption": {
+      "en": "Ten design collections, each with a real preview",
+      "sv": "Tio designkollektioner, var och en med riktig förhandsvisning"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/design-studio": {
+    "id": "vowenora/design-studio",
+    "src": "/images/projects/vowenora/design-studio.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Design Studio listing stationery in the wedding collection: save the date, invitation and RSVP card previews.",
+      "sv": "Designstudion med trycksaker i bröllopets kollektion: save the date, inbjudan och OSA-kort."
+    },
+    "caption": {
+      "en": "Design Studio: stationery that matches the website",
+      "sv": "Designstudion: trycksaker som matchar hemsidan"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/portal": {
+    "id": "vowenora/portal",
+    "src": "/images/projects/vowenora/portal.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Couple portal overview for fictional Alva & Elias: wedding summary, collection and a published wedding website status.",
+      "sv": "Portalen för det påhittade paret Alva och Elias: sammanfattning av bröllopet, vald kollektion och publicerad hemsida."
+    },
+    "caption": {
+      "en": "Couple portal: one profile drives every product",
+      "sv": "Portalen: en profil styr alla produkter"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/qr-studio": {
+    "id": "vowenora/qr-studio",
+    "src": "/images/projects/vowenora/qr-studio.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "QR Studio with table tent, A5 and A4 sign previews, each carrying the wedding's permanent QR code.",
+      "sv": "QR-studion med bordsskylt, A5- och A4-skyltar som alla bär bröllopets permanenta QR-kod."
+    },
+    "caption": {
+      "en": "QR Studio: signs pointing to one permanent address",
+      "sv": "QR-studion: skyltar som pekar på en permanent adress"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "vowenora/site-mobile": {
+    "id": "vowenora/site-mobile",
+    "src": "/images/projects/vowenora/site-mobile.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Published wedding website on a phone: monogram hero, then \"Alva & Elias\" with the date and venue in Swedish.",
+      "sv": "Publicerad bröllopshemsida i mobilen: monogram överst, sedan Alva & Elias med datum och plats."
+    },
+    "caption": {
+      "en": "A published wedding site on mobile",
+      "sv": "En publicerad bröllopssida i mobilen"
+    },
+    "translated": true
+  },
+  "vowenora/storefront": {
+    "id": "vowenora/storefront",
+    "src": "/images/projects/vowenora/storefront.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Vowenora landing page: serif headline, CTAs and a live preview of a wedding website on desktop and phone.",
+      "sv": "Vowenoras startsida: rubrik i serif, knappar och en levande förhandsvisning av en bröllopshemsida på dator och mobil."
+    },
+    "caption": {
+      "en": "Storefront with a real collection preview",
+      "sv": "Butiken med en riktig förhandsvisning av en kollektion"
+    },
+    "translated": true,
+    "frameLabel": "Vowenora · local build, fictional data"
+  },
+  "wedding-memories/admin": {
+    "id": "wedding-memories/admin",
+    "src": "/images/projects/wedding-memories/admin.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Desktop album in selection mode: three photos checked and a dark bar offering Select all, Download, Delete and Cancel.",
+      "sv": "Albumet i markeringsläge: tre bilder markerade och en mörk list med Markera alla, Ladda ner, Ta bort och Avbryt."
+    },
+    "caption": {
+      "en": "Media management: select items to download originals as ZIP or delete.",
+      "sv": "Mediehantering: markera för att ladda ner original som ZIP eller ta bort."
+    },
+    "translated": true,
+    "frameLabel": "Wedding Memories · local demo"
+  },
+  "wedding-memories/album": {
+    "id": "wedding-memories/album",
+    "src": "/images/projects/wedding-memories/album.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Desktop private album titled Our memories with a masonry grid of colourful synthetic photos, guest names and a video tile.",
+      "sv": "Privat album på datorn med rubriken Våra minnen och ett rutnät av färgglada syntetiska bilder, gästnamn och en filmruta."
+    },
+    "caption": {
+      "en": "Private album only the couple can see, with masonry grid and guest credits.",
+      "sv": "Privat album som bara paret ser, med gästernas namn."
+    },
+    "translated": true,
+    "frameLabel": "Wedding Memories · local demo"
+  },
+  "wedding-memories/cover": {
+    "id": "wedding-memories/cover",
+    "src": "/images/projects/wedding-memories/cover.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Mobile upload page: guest name Morgan, three photo thumbnails, one uploaded, overall progress bar at 36 percent.",
+      "sv": "Uppladdningssidan i mobilen: gästnamnet Morgan, tre bildminiatyrer, en uppladdad och en total förloppsindikator på 36 procent."
+    },
+    "caption": {
+      "en": "Guest upload after scanning the QR code: chunked, resumable, per-file progress.",
+      "sv": "Gästens uppladdning efter QR-skanningen: i delar, kan återupptas, förlopp per fil."
+    },
+    "translated": true
+  },
+  "wedding-memories/landing": {
+    "id": "wedding-memories/landing",
+    "src": "/images/projects/wedding-memories/landing.webp",
+    "width": 1170,
+    "height": 2532,
+    "kind": "mobile",
+    "alt": {
+      "en": "Mobile wedding landing page with script heading Alex & Sam, a gold arch showing an A&S monogram and a welcome text.",
+      "sv": "Bröllopets startsida i mobilen med rubriken Alex & Sam, en guldbåge med monogrammet A&S och en välkomsttext."
+    },
+    "caption": {
+      "en": "Guest landing page in the Champagne design, shown with a fictional couple.",
+      "sv": "Gästernas startsida, visad med ett påhittat par."
+    },
+    "translated": true
+  },
+  "wedding-memories/messages": {
+    "id": "wedding-memories/messages",
+    "src": "/images/projects/wedding-memories/messages.webp",
+    "width": 2400,
+    "height": 1500,
+    "kind": "desktop",
+    "alt": {
+      "en": "Desktop guestbook view titled Messages with three message cards marked NEW, each with read and delete actions.",
+      "sv": "Gästboken på datorn med rubriken Meddelanden och tre meddelanden märkta NY, med åtgärder för läst och ta bort."
+    },
+    "caption": {
+      "en": "Private guestbook: messages from guests, with read/unread and delete.",
+      "sv": "Privat gästbok med läst, oläst och ta bort."
+    },
+    "translated": true,
+    "frameLabel": "Wedding Memories · local demo"
+  }
+}

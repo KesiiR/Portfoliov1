@@ -1,24 +1,22 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { projects } from "@/lib/content/projects";
+import { localePath } from "@/lib/i18n";
+import { absoluteUrl } from "@/lib/site";
 
+const BUILD_DATE = new Date();
+
+/** Every page in both languages, with hreflang alternates, on the www host. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const routes = ["", "/about", "/projects", "/experience", "/contact"].map(
-    (path) => ({
-      url: `${site.url}${path}`,
-      lastModified: now,
+  const paths = ["/", "/projects", "/about", "/experience", "/contact", ...projects.map((p) => `/projects/${p.slug}`)];
+  return paths.flatMap((path) => {
+    const languages = { en: absoluteUrl(localePath("en", path)), sv: absoluteUrl(localePath("sv", path)) };
+    const priority = path === "/" ? 1 : path.startsWith("/projects/") ? 0.7 : 0.8;
+    return (["en", "sv"] as const).map((locale) => ({
+      url: languages[locale],
+      lastModified: BUILD_DATE,
       changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })
-  );
-
-  const projectRoutes = projects.map((p) => ({
-    url: `${site.url}/projects/${p.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [...routes, ...projectRoutes];
+      priority,
+      alternates: { languages: { ...languages, "x-default": languages.en } },
+    }));
+  });
 }

@@ -1,196 +1,536 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark variant follows the data-theme attribute set by next-themes. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (D1 · DESIGN-TOKENS.json). Light and dark are separate */
+/* sets, not an inversion. Never hardcode colours in components.        */
+/* ------------------------------------------------------------------ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fdf8f6;
+  --bg-hero: #fceeeb;
+  --surface: #ffffff;
+  --text: #1e1716;
+  --text-muted: #6a5d5b;
+  --border: #eadbd8;
+  --brand: #fe6e68;
+  --action: #cf4040;
+  --action-active: #9e2c2c;
+  --link: #b83434;
+  --success: #237a3b;
+  --on-action: #fffffd;
+  --panel: #211a19;
+  --mark-ink: #1f1716;
+
+  --on-panel: #fffaf8;
+  --on-panel-2: #cbbfbc;
+  --panel-rule: rgb(255 250 248 / 0.14);
+
+  /* Project atmospheres */
+  --practify-bg: #4a1712;
+  --practify-text-2: #e9d3ce;
+  --practify-live: #9be3ae;
+  --routinekit-bg: #e9eef2;
+  --routinekit-shape: #dce4ea;
+  --vowenora-bg: #f6eee8;
+  --vowenora-rule: #d9c2ae;
+  --vowenora-status: #8a5a14;
+  --showcase-bg: #e8f0ea;
+  --showcase-shape: #d5e3d9;
+
+  /* Card tints */
+  --tint-practify: #f6ecea;
+  --tint-routinekit: #e9eef2;
+  --tint-vowenora: #f6eee8;
+  --tint-wedding: #f6ecea;
+  --tint-jobhunter: #edeef5;
+  --tint-reels: #eaf2ee;
+  --tint-technova: #e9f0f2;
+  --tint-zenbu: #f4ede3;
+  --tint-aura: #eef0e6;
+  --tint-checkin: #e9eef5;
+  --tint-archive: #f1ebe8;
+
+  --phone-bezel: #2a2524;
+  --frame-shadow: 0 40px 80px -36px rgb(30 23 22 / 0.16), 0 2px 6px rgb(30 23 22 / 0.1);
+  --lift-shadow: 0 28px 50px -28px rgb(30 23 22 / 0.16);
+  --menu-shadow: 0 24px 40px -24px rgb(30 23 22 / 0.16);
+  --card-shadow: 0 20px 40px -28px rgb(30 23 22 / 0.16);
+
+  --glow: radial-gradient(circle, rgb(254 110 104 / 0.2) 0%, rgb(254 110 104 / 0.1) 35%, transparent 68%);
+  --contour-boost: 0;
+  --spot-alpha: 0.28;
+  --header-bg: rgb(253 248 246 / 0.86);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141111;
+  --bg-hero: #1a1514;
+  --surface: #1d1918;
+  --text: #f3ecea;
+  --text-muted: #b3a7a4;
+  --border: #3a302e;
+  --brand: #fe6e68;
+  --action: #fe6e68;
+  --action-active: #ff8a84;
+  --link: #ff8a84;
+  --success: #7bd08f;
+  --on-action: #141111;
+  --panel: #1f1a19;
+
+  --routinekit-bg: #172026;
+  --routinekit-shape: #22303a;
+  --vowenora-bg: #211b19;
+  --vowenora-rule: #5c4a3e;
+  --vowenora-status: #e3b26a;
+  --showcase-bg: #16201b;
+  --showcase-shape: #1f2d25;
+
+  --tint-practify: #2a1d1b;
+  --tint-routinekit: #1b2328;
+  --tint-vowenora: #261f1c;
+  --tint-wedding: #2a1d1b;
+  --tint-jobhunter: #1e1f27;
+  --tint-reels: #1a231e;
+  --tint-technova: #1a2225;
+  --tint-zenbu: #26211a;
+  --tint-aura: #21231b;
+  --tint-checkin: #1b2129;
+  --tint-archive: #221c1b;
+
+  --phone-bezel: #3b3533;
+  --frame-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.55);
+  --lift-shadow: 0 28px 50px -28px rgb(0 0 0 / 0.6);
+  --menu-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.6);
+  --card-shadow: 0 20px 40px -28px rgb(0 0 0 / 0.55);
+
+  --glow: radial-gradient(circle, rgb(254 110 104 / 0.24) 0%, rgb(254 110 104 / 0.14) 35%, transparent 68%);
+  --contour-boost: 0.06;
+  --spot-alpha: 0.38;
+  --header-bg: rgb(20 17 17 / 0.86);
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-inter);
-  --font-marginalia: var(--font-caveat);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-caret-blink: caret-blink 1s steps(1) infinite;
-  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+  --color-bg: var(--bg);
+  --color-bg-hero: var(--bg-hero);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-rule: var(--border);
+  --color-brand: var(--brand);
+  --color-action: var(--action);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-on-action: var(--on-action);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-on-panel-2: var(--on-panel-2);
+
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-draw: cubic-bezier(0.3, 0.6, 0.2, 1);
 }
 
-:root {
-  /* paper-warm light mode - never gray-50 default */
-  --background: oklch(0.96 0.016 30);
-  --foreground: oklch(0.18 0.012 25);
-  --card: oklch(0.99 0.006 30);
-  --card-foreground: oklch(0.18 0.012 25);
-  --popover: oklch(0.99 0.006 30);
-  --popover-foreground: oklch(0.18 0.012 25);
-  /* deeper coral for AA contrast on paper */
-  --primary: oklch(0.58 0.18 25);
-  --primary-foreground: oklch(0.98 0.010 30);
-  --secondary: oklch(0.92 0.020 30);
-  --secondary-foreground: oklch(0.18 0.012 25);
-  --muted: oklch(0.93 0.018 30);
-  --muted-foreground: oklch(0.46 0.018 25);
-  --accent: oklch(0.93 0.018 30);
-  --accent-foreground: oklch(0.18 0.012 25);
-  --accent-soft: oklch(0.93 0.04 25);
-  --path-stroke: oklch(0.75 0.13 25);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.85 0.025 30);
-  --input: oklch(0.85 0.025 30);
-  --ring: oklch(0.58 0.18 25);
-  --chart-1: oklch(0.58 0.18 25);
-  --chart-2: oklch(0.65 0.16 35);
-  --chart-3: oklch(0.55 0.14 15);
-  --chart-4: oklch(0.45 0.10 30);
-  --chart-5: oklch(0.35 0.06 20);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.96 0.016 30);
-  --sidebar-foreground: oklch(0.18 0.012 25);
-  --sidebar-primary: oklch(0.58 0.18 25);
-  --sidebar-primary-foreground: oklch(0.98 0.010 30);
-  --sidebar-accent: oklch(0.93 0.018 30);
-  --sidebar-accent-foreground: oklch(0.18 0.012 25);
-  --sidebar-border: oklch(0.85 0.025 30);
-  --sidebar-ring: oklch(0.58 0.18 25);
-}
-
-.dark {
-  /* warm near-black - never pure #000 */
-  --background: oklch(0.18 0.005 20);
-  --foreground: oklch(0.96 0.005 20);
-  --card: oklch(0.20 0.005 20);
-  --card-foreground: oklch(0.96 0.005 20);
-  --popover: oklch(0.20 0.005 20);
-  --popover-foreground: oklch(0.96 0.005 20);
-  /* electric coral */
-  --primary: oklch(0.72 0.18 25);
-  --primary-foreground: oklch(0.18 0.005 20);
-  --secondary: oklch(0.24 0.005 20);
-  --secondary-foreground: oklch(0.96 0.005 20);
-  --muted: oklch(0.24 0.005 20);
-  --muted-foreground: oklch(0.66 0.010 20);
-  --accent: oklch(0.24 0.005 20);
-  --accent-foreground: oklch(0.96 0.005 20);
-  --accent-soft: oklch(0.30 0.05 25);
-  --path-stroke: oklch(0.86 0.12 25);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.26 0.005 20);
-  --input: oklch(0.26 0.005 20);
-  --ring: oklch(0.72 0.18 25);
-  --chart-1: oklch(0.72 0.18 25);
-  --chart-2: oklch(0.65 0.16 35);
-  --chart-3: oklch(0.55 0.14 15);
-  --chart-4: oklch(0.45 0.10 30);
-  --chart-5: oklch(0.35 0.06 20);
-  --sidebar: oklch(0.20 0.005 20);
-  --sidebar-foreground: oklch(0.96 0.005 20);
-  --sidebar-primary: oklch(0.72 0.18 25);
-  --sidebar-primary-foreground: oklch(0.18 0.005 20);
-  --sidebar-accent: oklch(0.24 0.005 20);
-  --sidebar-accent-foreground: oklch(0.96 0.005 20);
-  --sidebar-border: oklch(0.26 0.005 20);
-  --sidebar-ring: oklch(0.72 0.18 25);
-}
-
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-  }
-  html {
-    @apply font-sans;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--brand);
+    color: var(--mark-ink);
+  }
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color 160ms var(--ease-out),
+      text-decoration-thickness 160ms var(--ease-out);
+  }
+  a:hover {
+    color: var(--link);
+    text-decoration-thickness: 2px;
+  }
+  :where(a, button, summary, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* ------------------------------------------------------------------ */
+/* Layout and type utilities                                          */
+/* ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 32px;
   }
-  .text-pretty {
-    text-wrap: pretty;
+  @media (min-width: 1024px) {
+    padding-inline: 40px;
   }
 }
 
-@keyframes caret-blink {
-  0%,
-  49% {
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+@utility text-display {
+  font-size: clamp(2.75rem, 1.9rem + 4.2vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-flagship {
+  font-size: clamp(3rem, 2.5rem + 1.9vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-h2 {
+  font-size: clamp(2.125rem, 1.6rem + 1.6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@utility text-h3 {
+  font-size: clamp(1.375rem, 1.3rem + 0.25vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility text-role {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+@utility text-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.15rem + 0.3vw, 1.4375rem);
+  line-height: 1.38;
+}
+@utility text-prose {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1875rem, 1.12rem + 0.2vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion (D1 · ANIMATION-SPECIFICATIONS.md). CSS only.                */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0.001;
+    transform: translateY(14px);
+  }
+  to {
     opacity: 1;
+    transform: none;
   }
-  50%,
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--dash, 1600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(254 110 104 / 0.35);
+  }
   100% {
+    box-shadow: 0 0 0 10px rgb(254 110 104 / 0);
+  }
+}
+@keyframes fade-in {
+  from {
     opacity: 0;
   }
-}
-
-@keyframes pulse-dot {
-  0% {
-    box-shadow: 0 0 0 0 var(--primary);
-    opacity: 1;
-  }
-  70% {
-    box-shadow: 0 0 0 8px transparent;
-    opacity: 0.6;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
+  to {
     opacity: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-caret-blink,
-  .animate-pulse-dot {
-    animation: none;
+@keyframes note-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes outline-in {
+  from {
+    opacity: 0;
+    translate: -10px -10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 
-.spotlight-card {
-  background-image: radial-gradient(
-    320px circle at var(--spotlight-x, -200px) var(--spotlight-y, -200px),
-    color-mix(in oklch, var(--primary) 22%, transparent),
-    transparent 65%
+.rise {
+  animation: rise 500ms var(--ease-out) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Contour field: paths draw in once. The hero draws on load; other
+   instances wait for .is-visible from the reveal observer. */
+.contour path {
+  stroke-dasharray: var(--dash, 1600);
+  stroke-dashoffset: 0;
+}
+.contour[data-draw="load"] path,
+.contour[data-draw="view"].is-visible path {
+  animation: draw 1400ms var(--ease-draw) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.js .contour[data-draw="view"]:not(.is-visible) path {
+  stroke-dashoffset: var(--dash, 1600);
+}
+
+.pulse-dot {
+  animation: ring-pulse 1800ms ease-out 300ms 3;
+}
+
+.hand-note {
+  rotate: var(--note-rotate, -4deg);
+  animation: note-in 400ms var(--ease-out) 600ms both;
+}
+
+.outline-in {
+  animation: outline-in 500ms var(--ease-out) 200ms both;
+}
+
+/* Screenshot reveal: unclip + rise once, when 20% visible. Only hidden
+   when JS is running (html.js), so content never depends on scripts. */
+.reveal {
+  transition:
+    clip-path 600ms var(--ease-out),
+    transform 600ms var(--ease-out),
+    opacity 600ms var(--ease-out);
+}
+.js .reveal:not(.is-visible) {
+  clip-path: inset(12% 0 0 0 round 10px);
+  transform: translateY(24px);
+  opacity: 0;
+}
+
+/* Buttons */
+.btn {
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Lift for screenshot frames */
+.lift {
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--lift-shadow);
+  }
+}
+
+/* Project card: lift, coral inner edge, pointer-following glow. */
+.project-card {
+  position: relative;
+  transition: transform 240ms var(--ease-out);
+}
+.project-card .card-well {
+  position: relative;
+  isolation: isolate;
+}
+.project-card .card-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 240ms var(--ease-out);
+  z-index: 3;
+}
+.project-card .card-spot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+  background: radial-gradient(
+    260px circle at var(--x, 50%) var(--y, 50%),
+    rgb(254 110 104 / var(--spot-alpha)),
+    transparent 70%
   );
+  z-index: 0;
 }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+  .project-card:hover .card-well::after {
+    box-shadow: inset 0 0 0 1.5px var(--brand);
+  }
+  .project-card:hover .card-spot {
+    opacity: 1;
+  }
+}
+.project-card:focus-within .card-well::after,
+.project-card:active .card-well::after {
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+/* Stretched title link: whole card clickable, one tab stop. */
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 12px;
+}
+
+/* Phone fan on the RoutineKit stage */
+.phone-fan > * {
+  transition: transform 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .phone-fan:hover > :first-child {
+    transform: translateX(-10px) rotate(-2deg);
+  }
+  .phone-fan:hover > :last-child {
+    transform: translateX(10px) rotate(2deg);
+  }
+}
+
+/* Filter grid items fade in on change */
+.fade-item {
+  animation: fade-in 160ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 20ms);
+}
+
+/* Theme change cross-fade (class set briefly by the theme menu) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    fill 300ms var(--ease-out),
+    stroke 300ms var(--ease-out) !important;
+}
+
+/* Dialog (image viewer) */
+dialog.viewer {
+  padding: 0;
+  border: 0;
+  width: min(1400px, 96vw);
+  max-width: none;
+  max-height: 96vh;
+  background: transparent;
+  color: var(--on-panel);
+  overflow: visible;
+}
+dialog.viewer::backdrop {
+  background: rgb(20 17 17 / 0.9);
+}
+dialog.viewer[open] {
+  animation: fade-in 200ms var(--ease-out);
+}
+
+/* Toast */
+.toast {
+  animation: rise 200ms var(--ease-out) both;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: every animation shows its final state.             */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .hand-note,
+  .outline-in,
+  .pulse-dot,
+  .fade-item,
+  .toast,
+  .contour path,
+  dialog.viewer[open] {
+    animation: none !important;
+  }
+  .contour path,
+  .js .contour[data-draw="view"]:not(.is-visible) path {
+    stroke-dashoffset: 0 !important;
+  }
+  .reveal,
+  .js .reveal:not(.is-visible) {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .lift,
+  .btn,
+  .project-card,
+  .phone-fan > * {
+    transition: none !important;
+    transform: none !important;
+  }
+  .project-card .card-spot {
+    display: none;
+  }
+  html.theme-transition * {
+    transition: none !important;
+  }
+}
+

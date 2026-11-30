@@ -56,3 +56,10 @@ CLAUDE.md
 Thumbs.db
 Desktop.ini
 ehthumbs.db
+
+# Playwright
+/playwright-report
+/test-results
+
+# Screenshot provenance names private repositories — never commit it
+/lib/content/generated/screenshot-manifest.json

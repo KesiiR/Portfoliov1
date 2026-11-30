@@ -1,6 +1,7 @@
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/content/types";
 import { absoluteUrl, site } from "@/lib/site";
+import { hero, spokenLanguages } from "@/lib/content/profile";
 
 function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
@@ -13,10 +14,26 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
         "@context": "https://schema.org",
         "@type": "Person",
         name: site.name,
-        jobTitle: locale === "en" ? "Full-stack developer" : "Fullstack-utvecklare",
+        jobTitle: hero.role[locale],
         url: absoluteUrl(localePath(locale, "/")),
         email: `mailto:${site.email}`,
-        address: { "@type": "PostalAddress", addressCountry: "SE" },
+        address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
+        knowsLanguage: spokenLanguages.map((l) => l.name.en),
+        knowsAbout: [
+          "Full-stack development",
+          "Frontend development",
+          "Backend development",
+          "React",
+          "TypeScript",
+          ".NET",
+          "Node.js",
+          "Mobile app development",
+          "SaaS",
+          "AI integration",
+          "Automation",
+          "Software testing",
+          "Accessibility",
+        ],
         sameAs: [site.links.github, site.links.linkedin],
       }}
     />

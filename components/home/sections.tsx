@@ -1,15 +1,18 @@
 import Link from "@/components/link";
 import { localePath, type Locale } from "@/lib/i18n";
 import { evidence } from "@/lib/content/evidence";
-import { about, aiWorkflow, cvFiles, howIBuild, timeline } from "@/lib/content/profile";
+import { about, aiWorkflow, education, howIBuild, spokenLanguages, timeline } from "@/lib/content/profile";
+import { skillGroups, skillLabelSv } from "@/lib/content/skills";
 import { getProject, homepageProjects } from "@/lib/content/projects";
 import { ui } from "@/lib/content/ui";
 import { site } from "@/lib/site";
 import { btnPrimary, btnSecondary, textLink } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { ContourField } from "@/components/decor/contour";
 import { FadeRule, Glow, HandNote } from "@/components/decor/ornaments";
 import { ProjectCard } from "@/components/projects/project-card";
-import { SectionHead } from "@/components/common";
+import { SectionHead, StackLine } from "@/components/common";
+import { CvLink } from "@/components/cv-link";
 import { CardGlow } from "@/components/interactions";
 import { CopyEmail } from "@/components/copy-email";
 
@@ -156,6 +159,15 @@ export function AboutBlock({ locale, headingLevel = "h2" }: { locale: Locale; he
                 <h4 className="m-0 text-base font-semibold">{item.title[locale]}</h4>
                 <p className="m-0 text-[15px] leading-normal text-muted">
                   {item.body[locale]}
+                  {item.link ? (
+                    <>
+                      {" "}
+                      <Link href={localePath(locale, item.link)} className="text-ink">
+                        {ui.actions.readCase[locale]}
+                        <span className="sr-only">: {getProject(item.link.split("/").pop() ?? "")?.title}</span>
+                      </Link>
+                    </>
+                  ) : null}
                 </p>
               </div>
             ))}
@@ -166,8 +178,22 @@ export function AboutBlock({ locale, headingLevel = "h2" }: { locale: Locale; he
   );
 }
 
-export function Timeline({ locale, headingLevel = "h2" }: { locale: Locale; headingLevel?: "h1" | "h2" }) {
+const dotStyle = (kind: string) => ({
+  borderColor: "var(--action)",
+  background: kind === "other" ? "var(--bg)" : "var(--action)",
+});
+
+export function Timeline({
+  locale,
+  headingLevel = "h2",
+  showCv = false,
+}: {
+  locale: Locale;
+  headingLevel?: "h1" | "h2";
+  showCv?: boolean;
+}) {
   const Heading = headingLevel;
+  const row = "relative grid gap-x-6 gap-y-1 md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.2fr)]";
   return (
     <section id="experience" aria-labelledby="ex" className="container-page pt-[72px] md:pt-32">
       <div className="grid-12 gap-y-8">
@@ -175,6 +201,7 @@ export function Timeline({ locale, headingLevel = "h2" }: { locale: Locale; head
           <Heading id="ex" className="m-0 text-h2">
             {ui.sections.experience[locale]}
           </Heading>
+          <p className="m-0 max-w-[40ch] text-[15px] leading-normal text-muted">{ui.sections.experienceLead[locale]}</p>
           <p className="m-0 flex gap-5 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden="true" className="size-2.5 rounded-full bg-action" />
@@ -185,33 +212,118 @@ export function Timeline({ locale, headingLevel = "h2" }: { locale: Locale; head
               {ui.sections.legendBefore[locale]}
             </span>
           </p>
+          {showCv ? (
+            <p className="m-0">
+              <CvLink locale={locale} className={textLink} />
+            </p>
+          ) : null}
         </div>
-        <div className="relative col-span-12 lg:col-span-8 lg:col-start-5">
-          <div aria-hidden="true" className="absolute top-2 bottom-8 left-[5px] w-[1.5px]" style={{ background: "var(--border)" }} />
-          <ol className="m-0 list-none p-0">
-            {timeline.map((entry) => (
-              <li
-                key={entry.title.en + entry.period.en}
-                className="relative grid gap-x-6 gap-y-1 pb-7 pl-8 md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.2fr)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-[5px] left-0 size-3 rounded-full border-[1.5px]"
-                  style={{
-                    borderColor: "var(--action)",
-                    background: entry.kind === "software" ? "var(--action)" : "var(--bg)",
-                  }}
-                />
-                <span className="text-sm text-muted tabular-nums">{entry.period[locale]}</span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-[17px] font-semibold">{entry.title[locale]}</span>
-                  <span className="text-[15px] text-muted">{entry.org[locale]}</span>
-                </span>
-                <span className="text-[15px] leading-normal">{entry.body[locale]}</span>
-              </li>
-            ))}
-          </ol>
+        <div className="col-span-12 flex flex-col gap-12 lg:col-span-8 lg:col-start-5">
+          <div className="relative">
+            <div aria-hidden="true" className="absolute top-2 bottom-8 left-[5px] w-[1.5px]" style={{ background: "var(--border)" }} />
+            <ol className="m-0 list-none p-0">
+              {timeline.map((entry) => (
+                <li key={entry.org.en} className="relative pb-7 pl-8">
+                  {entry.roles.map((role, i) => (
+                    <div key={role.title.en} className={cn(row, i > 0 && "mt-5")}>
+                      <span
+                        aria-hidden="true"
+                        className={cn("absolute rounded-full border-[1.5px]", i === 0 ? "top-[5px] -left-8 size-3" : "top-[7px] -left-[30px] size-2")}
+                        style={dotStyle(role.kind)}
+                      />
+                      <span className="flex flex-col gap-0.5 text-sm text-muted tabular-nums">
+                        <span>{role.period[locale]}</span>
+                        {role.tag ? <span className="text-[13px] font-medium text-link">{role.tag[locale]}</span> : null}
+                      </span>
+                      <span className="flex flex-col gap-0.5">
+                        <span className="text-[17px] font-semibold">{role.title[locale]}</span>
+                        {i === 0 ? <span className="text-[15px] text-muted">{entry.org[locale]}</span> : null}
+                      </span>
+                      <span className="flex flex-col gap-1.5">
+                        <span className="text-[15px] leading-normal">{role.body[locale]}</span>
+                        {role.tech ? <StackLine stack={role.tech} /> : null}
+                      </span>
+                    </div>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <h3 id="edu" className="m-0 mb-1.5 pl-8 text-[15px] font-semibold text-link">
+              {ui.sections.education[locale]}
+            </h3>
+            <ul aria-labelledby="edu" className="m-0 list-none p-0">
+              {education.map((e) => (
+                <li key={e.title.en} className={cn(row, "border-t py-4 pl-8")} style={{ borderColor: "var(--border)" }}>
+                  <span className="text-sm text-muted tabular-nums">{e.period[locale]}</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[17px] font-semibold">{e.title[locale]}</span>
+                    <span className="text-[15px] text-muted">{e.org[locale]}</span>
+                  </span>
+                  <span className="text-[15px] leading-normal">{e.body[locale]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 id="lang" className="m-0 mb-1.5 pl-8 text-[15px] font-semibold text-link">
+              {ui.sections.languages[locale]}
+            </h3>
+            <ul
+              aria-labelledby="lang"
+              className="m-0 flex list-none flex-wrap gap-x-8 gap-y-1 border-t p-0 pt-4 pl-8 text-[15px]"
+              style={{ borderColor: "var(--border)" }}
+            >
+              {spokenLanguages.map((l) => (
+                <li key={l.name.en}>
+                  <span className="font-semibold">{l.name[locale]}</span> <span className="text-muted">{l.level[locale]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Skills({ locale }: { locale: Locale }) {
+  const label = (skill: string) => (locale === "sv" ? (skillLabelSv[skill] ?? skill) : skill);
+  return (
+    <section aria-labelledby="sk" className="container-page pt-[72px] md:pt-32">
+      <SectionHead id="sk" title={ui.sections.skills[locale]} lead={ui.sections.skillsLead[locale]} className="pb-10" />
+      <div className="grid gap-x-10 md:grid-cols-2">
+        {skillGroups.map((g) => (
+          <div key={g.title.en} className="flex flex-col gap-2 border-t py-5" style={{ borderColor: "var(--border)" }}>
+            <h3 className="m-0 text-[15px] font-semibold text-link">{g.title[locale]}</h3>
+            <p className="m-0 text-[17px] leading-[1.5]">{g.skills.map(label).join(", ")}</p>
+            {g.work.length > 0 ? (
+              <p className="m-0 text-sm leading-normal text-muted">
+                <span className="font-medium text-ink">{ui.sections.skillsWork[locale]}:</span> {g.work.join(", ")}
+              </p>
+            ) : null}
+            {g.projects.length > 0 ? (
+              <p className="m-0 text-sm leading-normal text-muted">
+                <span className="font-medium text-ink">{ui.sections.skillsProjects[locale]}:</span>{" "}
+                {g.projects.map((slug, i) => {
+                  const p = getProject(slug);
+                  if (!p) return null;
+                  return (
+                    <span key={slug}>
+                      {i > 0 ? ", " : null}
+                      <Link href={localePath(locale, `/projects/${slug}`)} className="inline-flex min-h-8 items-center text-muted">
+                        {p.title}
+                      </Link>
+                    </span>
+                  );
+                })}
+              </p>
+            ) : null}
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -249,16 +361,9 @@ export function ContactBand({ locale, headingLevel = "h2" }: { locale: Locale; h
           </div>
           <div className="flex flex-wrap gap-3 max-sm:[&>*]:w-full">
             <CopyEmail locale={locale} />
-            {cvFiles.en ? (
-              <a href={cvFiles.en} className={btnPrimary} lang="en">
-                {ui.cv.english[locale]}
-              </a>
-            ) : null}
-            {cvFiles.sv ? (
-              <a href={cvFiles.sv} className={btnSecondary} lang="sv">
-                {ui.cv.swedish[locale]}
-              </a>
-            ) : null}
+            {(locale === "en" ? (["en", "sv"] as const) : (["sv", "en"] as const)).map((lang, i) => (
+              <CvLink key={lang} locale={locale} forLang={lang} className={i === 0 ? btnPrimary : btnSecondary} />
+            ))}
           </div>
           <p className="m-0 flex flex-wrap gap-x-6 gap-y-1 text-base">
             <a href={site.links.linkedin} className={textLink}>

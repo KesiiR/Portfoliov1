@@ -80,7 +80,9 @@ test("reduced motion: entrance and line animations show their final state", asyn
   expect(await page.locator(".contour path").first().evaluate((el) => getComputedStyle(el).strokeDashoffset)).toBe("0px");
 });
 
-test("no CV link is rendered while no approved CV file exists", async ({ page }) => {
+test("CV links only point at the two approved PDFs", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('a[href^="/cv/"]')).toHaveCount(0);
+  const hrefs = await page.locator('a[href^="/cv/"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const h of hrefs) expect(["/cv/rebin-youssef-cv-en.pdf", "/cv/rebin-youssef-cv-sv.pdf"]).toContain(h);
 });

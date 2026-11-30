@@ -33,6 +33,8 @@ export const ui = {
   cv: {
     header: { en: "Download CV", sv: "Ladda ner CV" },
     short: { en: "CV", sv: "CV" },
+    /** Screen-reader suffix after "Download CV" / "CV". */
+    pdf: { en: "(PDF, English)", sv: "(PDF, svenska)" },
     english: { en: "CV in English (PDF)", sv: "CV in English (PDF)" },
     swedish: { en: "CV på svenska (PDF)", sv: "CV på svenska (PDF)" },
   },
@@ -137,7 +139,20 @@ export const ui = {
     taught: { en: "What that work taught me", sv: "Det arbetet lärde mig" },
     experience: { en: "Experience and education", sv: "Erfarenhet och utbildning" },
     legendSoftware: { en: "Software", sv: "Mjukvara" },
-    legendBefore: { en: "Before software", sv: "Före mjukvara" },
+    legendBefore: { en: "Other work", sv: "Annat arbete" },
+    experienceLead: {
+      en: "Consulting, an internship, my own products and earlier work, with dates as they happened. Several ran in parallel.",
+      sv: "Konsultuppdrag, LIA, egna produkter och tidigare arbete, med datum som de var. Flera pågick parallellt.",
+    },
+    education: { en: "Education", sv: "Utbildning" },
+    languages: { en: "Languages", sv: "Språk" },
+    skills: { en: "Technical skills", sv: "Tekniska färdigheter" },
+    skillsLead: {
+      en: "The skills from my CV, where I’ve used them at work, and the projects you can open to see them.",
+      sv: "Färdigheterna från mitt CV, var jag har använt dem i arbetet och projekten där du kan se dem.",
+    },
+    skillsWork: { en: "At work", sv: "I arbetet" },
+    skillsProjects: { en: "In projects", sv: "I projekt" },
     contact: { en: "Get in touch", sv: "Hör av dig" },
     contactLead: {
       en: "Email is the quickest way to reach me.",

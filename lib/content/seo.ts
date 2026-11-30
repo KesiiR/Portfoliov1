@@ -7,12 +7,12 @@ import { absoluteUrl, site } from "@/lib/site";
 const pages = {
   "/": {
     title: {
-      en: "Rebin Youssef — Full-stack developer in Sweden",
-      sv: "Rebin Youssef — Fullstack-utvecklare i Sverige",
+      en: "Rebin Youssef — Full-Stack Developer & Product Engineer, Stockholm",
+      sv: "Rebin Youssef — Fullstack- och produktutvecklare, Stockholm",
     },
     description: {
-      en: "Full-stack developer in Sweden. Practify, RoutineKit, Vowenora and more, with case studies and real screens from each project.",
-      sv: "Fullstack-utvecklare i Sverige. Practify, RoutineKit, Vowenora och fler projekt, med fallstudier och riktiga skärmar från varje projekt.",
+      en: "Full-stack developer and product engineer in Stockholm, Sweden. React, TypeScript, .NET and Node.js across web, mobile, SaaS, AI and automation, with case studies from real projects.",
+      sv: "Fullstack- och produktutvecklare i Stockholm. React, TypeScript, .NET och Node.js inom webb, mobil, SaaS, AI och automation, med fallstudier från riktiga projekt.",
     },
   },
   "/projects": {
@@ -25,15 +25,15 @@ const pages = {
   "/about": {
     title: { en: "About", sv: "Om mig" },
     description: {
-      en: "From years of working with young people to building complete software products. How Rebin Youssef works and what he has done.",
-      sv: "Från flera år med unga till att bygga kompletta mjukvaruprodukter. Hur Rebin Youssef arbetar och vad han har gjort.",
+      en: "Rebin Youssef, full-stack developer and product engineer: software consulting, agile teams, his own products and years of working with people.",
+      sv: "Rebin Youssef, fullstack- och produktutvecklare: konsultuppdrag, agila team, egna produkter och flera år av arbete med människor.",
     },
   },
   "/experience": {
     title: { en: "Experience", sv: "Erfarenhet" },
     description: {
-      en: "Experience of Rebin Youssef: independent full-stack projects, an LIA internship and earlier work with young people.",
-      sv: "Rebin Youssefs erfarenhet: egna fullstack-projekt, en LIA-praktik och tidigare arbete med unga.",
+      en: "Experience of Rebin Youssef: full-stack consulting, an internship, independent products, frontend and backend skills, education and languages.",
+      sv: "Rebin Youssefs erfarenhet: fullstack-konsultuppdrag, LIA, egna produkter, frontend- och backendkompetens, utbildning och språk.",
     },
   },
   "/contact": {

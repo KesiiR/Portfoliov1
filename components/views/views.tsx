@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { btnPrimary, btnSecondary, textLink } from "@/lib/styles";
 import { Hero } from "@/components/home/hero";
 import { PractifyPanel, RoutineKitPanel, VowenoraPanel } from "@/components/home/flagships";
-import { AboutBlock, ContactBand, Evidence, HowIBuild, MoreProjects, Timeline } from "@/components/home/sections";
+import { AboutBlock, ContactBand, Evidence, HowIBuild, MoreProjects, Skills, Timeline } from "@/components/home/sections";
 import { ContourField } from "@/components/decor/contour";
 import { Glow, HandNote, NoteArrow } from "@/components/decor/ornaments";
 import { BrowserFrame } from "@/components/frames";
@@ -198,9 +198,10 @@ export function ExperienceView({ locale }: { locale: Locale }) {
           <ContourField width={720} height={420} lines={14} seed={0.6} draw="load" opacity={0.26} />
         </div>
         <div className="relative">
-          <Timeline locale={locale} headingLevel="h1" />
+          <Timeline locale={locale} headingLevel="h1" showCv />
         </div>
       </div>
+      <Skills locale={locale} />
       <ContactBand locale={locale} />
     </>
   );

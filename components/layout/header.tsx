@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { basePath, localePath, otherLocale, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/content/ui";
-import { cvFiles } from "@/lib/content/profile";
 import { RyMark } from "@/components/decor/ry";
 import { ThemeMenu, ThemeRadios } from "@/components/layout/theme-menu";
-import { btnSmall, iconButton } from "@/lib/styles";
+import { btnPrimary, btnSmall, iconButton } from "@/lib/styles";
+import { CvLink } from "@/components/cv-link";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/lib/nav";
 
@@ -31,13 +31,7 @@ function LanguageLink({ locale, className }: { locale: Locale; className?: strin
 }
 
 function CvButton({ locale, short = false }: { locale: Locale; short?: boolean }) {
-  const href = cvFiles[locale] ?? cvFiles[otherLocale(locale)];
-  if (!href) return null; // Hidden until an approved PDF exists.
-  return (
-    <a href={href} className={btnSmall} lang={cvFiles[locale] ? undefined : otherLocale(locale)}>
-      {short ? ui.cv.short[locale] : ui.cv.header[locale]}
-    </a>
-  );
+  return <CvLink locale={locale} short={short} className={btnSmall} />;
 }
 
 export function Header({ locale }: { locale: Locale }) {
@@ -97,7 +91,7 @@ export function Header({ locale }: { locale: Locale }) {
           <div className="hidden lg:block">
             <CvButton locale={locale} />
           </div>
-          <div className="lg:hidden">
+          <div className="max-[359px]:hidden lg:hidden">
             <CvButton locale={locale} short />
           </div>
           <button
@@ -151,6 +145,7 @@ export function Header({ locale }: { locale: Locale }) {
             ))}
           </nav>
           <div className="container-page mt-auto flex flex-col gap-4">
+            <CvLink locale={locale} className={cn(btnPrimary, "w-full")} />
             <LanguageLink locale={locale} />
             <ThemeRadios locale={locale} name="theme-mobile" />
           </div>

@@ -1,14 +1,14 @@
 import type { Locale } from "@/lib/i18n";
-import { hero, cvFiles } from "@/lib/content/profile";
+import { hero, location } from "@/lib/content/profile";
 import { ui } from "@/lib/content/ui";
 import { site } from "@/lib/site";
 import { btnPrimary, btnSecondary, textLink } from "@/lib/styles";
 import { ContourField } from "@/components/decor/contour";
 import { Glow, HandNote, NoteArrow } from "@/components/decor/ornaments";
 import { RyComposition } from "@/components/decor/ry";
+import { CvLink } from "@/components/cv-link";
 
 export function Hero({ locale }: { locale: Locale }) {
-  const cv = cvFiles[locale] ?? cvFiles[locale === "en" ? "sv" : "en"];
   return (
     <section
       aria-labelledby="name"
@@ -40,13 +40,10 @@ export function Hero({ locale }: { locale: Locale }) {
             <a href="#work" className={btnPrimary}>
               {ui.actions.explore[locale]}
             </a>
-            {cv ? (
-              <a href={cv} className={btnSecondary}>
-                {ui.cv.header[locale]}
-              </a>
-            ) : null}
+            <CvLink locale={locale} className={btnSecondary} />
           </div>
-          <p className="m-0 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+          <p className="m-0 flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px]">
+            <span className="text-muted">{location[locale]}</span>
             <a href={site.links.email} className={textLink}>
               {site.email}
             </a>

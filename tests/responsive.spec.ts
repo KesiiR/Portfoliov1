@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const widths = [320, 375, 390, 768, 1024, 1440, 1920];
-const pages = ["/", "/projects", "/projects/practify", "/projects/zenbu", "/sv", "/sv/projects/routinekit"];
+const widths = [320, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920];
+const pages = ["/", "/projects", "/projects/practify", "/projects/zenbu", "/sv", "/sv/projects/routinekit", "/experience", "/sv/experience", "/about", "/sv/about"];
 
 for (const theme of ["light", "dark"] as const) {
   for (const width of widths) {

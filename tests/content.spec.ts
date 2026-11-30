@@ -5,7 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { allProjectsIncludingUnpublished, projects, retiredProjects } from "../lib/content/projects";
 import { evidence } from "../lib/content/evidence";
-import { cvFiles } from "../lib/content/profile";
+import { about, cvFiles, education, spokenLanguages, timeline } from "../lib/content/profile";
+import { skillGroups } from "../lib/content/skills";
 import { allScreenshots, shot } from "../lib/content/screenshots";
 import { approvedSlugs } from "./routes";
 
@@ -72,6 +73,33 @@ test.describe("content integrity", () => {
     for (const file of Object.values(cvFiles)) if (file) expect(fs.existsSync(path.join("public", file)), file).toBe(true);
   });
 
+  test("skill groups only link to listed projects", () => {
+    const slugs = new Set(projects.map((p) => p.slug));
+    for (const g of skillGroups) for (const slug of g.projects) expect(slugs.has(slug), `${g.title.en}: ${slug}`).toBe(true);
+  });
+
+  test("the timeline holds exactly the roles from the CV", () => {
+    const roles = timeline.flatMap((e) => e.roles.map((r) => `${e.org.en} | ${r.title.en} | ${r.period.en}`));
+    expect(roles).toEqual([
+      "IDi Profiling, Stockholm | Full-Stack Developer — Consultant | Jun 2026 – present",
+      "IDi Profiling, Stockholm | Frontend & Full-Stack Developer Intern | Jan – Jun 2026",
+      "Independent, Sweden | Full-Stack Developer — Independent Projects | Apr 2022 – present",
+      "Greativ Innovation Group AB | Full-Stack Developer — Part-Time Consultant | May 2019 – Sep 2020",
+      "Trygga unga-enheten, Eskilstuna kommun | Youth Worker & Youth Recreation Leader | Jan 2019 – Jul 2024",
+    ]);
+    // Roles that are not in the CV must not come back.
+    const all = JSON.stringify({ timeline, about });
+    for (const old of ["Meby", "Stenhammarsskolan", "Ärsta", "Klostergatan", "before I wrote production code"]) expect(all).not.toContain(old);
+  });
+
+  test("education is the CV's diploma, never translated into an academic degree", () => {
+    expect(education).toHaveLength(1);
+    expect(education[0].title.sv).toContain("Yrkeshögskoleexamen");
+    expect(education[0].title.en).toContain("Higher Vocational Education Diploma");
+    expect(JSON.stringify(education)).not.toMatch(/bachelor|master|degree|kandidat/i);
+    expect(spokenLanguages.map((l) => l.name.en)).toEqual(["Swedish", "English", "Assyrian"]);
+  });
+
   test("unverified projects stay out of the site", () => {
     const slugs = allProjectsIncludingUnpublished.map((p) => p.slug);
     for (const s of ["plotzi-films", "klang", "storyforge", "visionxi"]) expect(slugs).not.toContain(s);
@@ -100,7 +128,7 @@ test.describe("privacy", () => {
   test("no tracked file contains private identifiers", () => {
     const files = execSync("git ls-files", { encoding: "utf8" })
       .split(/\r?\n/)
-      .filter((f) => f && !/\.(png|webp|ico|ttf|woff2?)$/.test(f) && f !== "package-lock.json");
+      .filter((f) => f && !/\.(png|webp|ico|ttf|woff2?|pdf)$/.test(f) && f !== "package-lock.json");
     const hits: string[] = [];
     for (const f of files) {
       const words = fs.readFileSync(f, "utf8").toLowerCase().match(/[a-z0-9._-]+/g) ?? [];

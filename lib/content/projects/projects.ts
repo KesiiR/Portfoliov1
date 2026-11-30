@@ -45,8 +45,8 @@ export const weddingMemories: Project = {
       sv: "Gästerna skannar en QR-kod på plats och laddar upp i webbläsaren, utan konto och utan app. Uppladdningen sker i delar och kan återupptas, så ett avbrott fortsätter där det slutade. Paret loggar in i ett privat album, läser gästboken och laddar ner originalen som ZIP-filer. Gästerna kan bara lägga till.",
     },
     contribution: {
-      en: "Built and deployed on my own.",
-      sv: "Byggd och driftsatt på egen hand.",
+      en: "Solo project covering product design, full-stack implementation, media uploads, privacy controls, testing and server deployment.",
+      sv: "Soloprojekt som omfattar produktdesign, fullstackimplementation, medieuppladdning, integritetskontroller, testning och driftsättning på server.",
     },
     highlights: [
       {
@@ -124,8 +124,8 @@ export const aiJobHunter: Project = {
       sv: "En worker hämtar annonser enligt schema från JobTech/Platsbanken, rekryteringssystemens flöden och jobbsajter för distansjobb, tar bort dubbletter och ger varje annons 0–100 poäng med en deterministisk matchning. Ansökningar flyttas genom tydliga steg och skickas alltid in för hand; inget skickas automatiskt. CV anpassas i originalmallen, på svenska eller engelska.",
     },
     contribution: {
-      en: "Developed on my own using an AI-assisted engineering workflow: I set the requirements and privacy rules, directed the architecture and implementation, and reviewed and tested the result.",
-      sv: "Utvecklad på egen hand med ett AI-assisterat arbetssätt: jag satte kraven och integritetsreglerna, styrde arkitektur och implementation och granskade och testade resultatet.",
+      en: "Solo automation project developed with an AI-assisted engineering workflow. I defined the requirements and privacy rules, directed the architecture and implementation, and reviewed and tested the resulting workflows.",
+      sv: "Soloprojekt inom automation, utvecklat med ett AI-assisterat arbetssätt. Jag definierade kraven och integritetsreglerna, styrde arkitekturen och implementationen samt granskade och testade arbetsflödena.",
     },
     highlights: [
       {
@@ -197,8 +197,8 @@ export const auraBudget: Project = {
       sv: "En Expo-app och ett NestJS-API i samma npm-workspace. Ett gemensamt ekonomipaket innehåller beräkningarna och ett gemensamt kontraktspaket API-typerna, så att båda sidor är överens. Ett demoläge med en låtsasbank gör hela appen användbar utan riktig ekonomisk data.",
     },
     contribution: {
-      en: "Built on my own using an AI-assisted engineering workflow with defined agent roles: I set the requirements and architecture, reviewed each pull request and kept CI green.",
-      sv: "Byggd på egen hand med ett AI-assisterat arbetssätt med definierade agentroller: jag satte krav och arkitektur, granskade varje pull request och höll CI grönt.",
+      en: "Solo mobile application project developed with an AI-assisted engineering workflow, covering product requirements, application architecture, implementation review, automated testing and continuous integration.",
+      sv: "Soloprojekt inom mobilutveckling, utvecklat med ett AI-assisterat arbetssätt, med fokus på produktkrav, applikationsarkitektur, granskning av implementationen, automatiserad testning och kontinuerlig integration.",
     },
     highlights: [
       {
@@ -268,8 +268,8 @@ export const checkin: Project = {
       sv: "En progressiv webbapp med en karta över teamets platser. Teammedlemmar checkar in och ut, och alla andra ser det direkt via SignalR; samordnare får en rapportvy. Pushnotiser stöds. Integritetsbesluten är nedskrivna som arkitekturbeslut.",
     },
     contribution: {
-      en: "Built on my own; part of the work used an AI-assisted workflow.",
-      sv: "Byggd på egen hand; en del av arbetet gjordes med ett AI-assisterat arbetssätt.",
+      en: "Solo project based on my own outreach experience. I defined the product requirements and made the architecture and privacy decisions documented in the ADRs. Development included AI-assisted workflows, implementation review and testing.",
+      sv: "Soloprojekt baserat på min egen erfarenhet av uppsökande arbete. Jag definierade produktkraven och fattade de arkitektur- och integritetsbeslut som är dokumenterade i ADR:erna. Utvecklingen omfattade AI-assisterade arbetsflöden, granskning av implementationen och testning.",
     },
     highlights: [
       {
@@ -369,8 +369,8 @@ export const technova: Project = {
       ],
     },
     contribution: {
-      en: "Solo course project in an AI course.",
-      sv: "Soloprojekt i en AI-kurs.",
+      en: "Solo course project covering document indexing, retrieval-augmented generation, prompt rules, source references and the React chat interface.",
+      sv: "Soloprojekt i en AI-kurs som omfattar dokumentindexering, retrieval-augmented generation, promptregler, källhänvisningar och chattgränssnittet i React.",
     },
     highlights: [
       {

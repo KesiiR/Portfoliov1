@@ -100,6 +100,21 @@ test.describe("content integrity", () => {
     expect(spokenLanguages.map((l) => l.name.en)).toEqual(["Swedish", "English", "Assyrian"]);
   });
 
+  test("contribution wording stays factual and free of process statistics", () => {
+    for (const p of projects) {
+      const text = `${p.role.en} ${p.role.sv} ${p.caseStudy.contribution.en} ${p.caseStudy.contribution.sv}`;
+      // No AI co-author counts, commit statistics or internal agent-role details.
+      expect(text, p.slug).not.toMatch(/co-?author|\d+\s*(\/|of|av)\s*\d+\s*commits|agent ?rol/i);
+      // Vowenora's handoff authorship is unconfirmed: nothing may attribute it.
+      expect(text, p.slug).not.toMatch(/my (written )?(engineering )?handoff|min (skrivna )?(tekniska )?överlämning/i);
+    }
+    const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
+    // Claims removed after verification must not return.
+    expect(bySlug["checkin"].stack.join(" ")).not.toMatch(/TypeScript/);
+    expect(JSON.stringify(bySlug["aura-budget"])).not.toMatch(/AI coach|AI-coach|offline support|offlinestöd/i);
+    expect(JSON.stringify(bySlug["practify"])).not.toMatch(/used by students|används av studenter/i);
+  });
+
   test("unverified projects stay out of the site", () => {
     const slugs = allProjectsIncludingUnpublished.map((p) => p.slug);
     for (const s of ["plotzi-films", "klang", "storyforge", "visionxi"]) expect(slugs).not.toContain(s);

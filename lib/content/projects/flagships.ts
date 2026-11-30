@@ -174,8 +174,8 @@ export const practify: Project = {
       },
     },
     contribution: {
-      en: "Everything. I designed, built, tested and deployed Practify on my own.",
-      sv: "Allt. Jag har designat, byggt, testat och driftsatt Practify på egen hand.",
+      en: "Solo project covering the complete product lifecycle: requirements, design, full-stack architecture, implementation, automated testing, security and production deployment, followed by continued improvements after launch.",
+      sv: "Soloprojekt som omfattar hela produktens utvecklingscykel: krav, design, fullstackarkitektur, implementation, automatiserad testning, säkerhet och driftsättning, följt av fortsatta förbättringar efter lanseringen.",
     },
     learned: {
       en: "Building around a problem I had myself shaped every decision. I knew where the process broke down because I had been through it as a student.",
@@ -357,8 +357,8 @@ export const routinekit: Project = {
       },
     },
     contribution: {
-      en: "Built on my own: product requirements, interaction design, code and tests.",
-      sv: "Byggd på egen hand: krav, interaktionsdesign, kod och tester.",
+      en: "Solo mobile application project covering product requirements, interaction design, application architecture, accessibility, local data persistence and automated testing.",
+      sv: "Soloprojekt inom mobilutveckling med fokus på krav, interaktionsdesign, applikationsarkitektur, tillgänglighet, lokal datalagring och automatiserad testning.",
     },
   },
 };
@@ -551,8 +551,8 @@ export const vowenora: Project = {
       },
     },
     contribution: {
-      en: "Built on my own, from the written handoff to the code and tests.",
-      sv: "Byggd på egen hand, från den skrivna överlämningen till kod och tester.",
+      en: "Solo product development project covering product requirements, user experience, SaaS architecture, full-stack implementation and automated testing.",
+      sv: "Soloprojekt inom produktutveckling med fokus på krav, användarupplevelse, SaaS-arkitektur, fullstackimplementation och automatiserad testning.",
     },
   },
 };

@@ -195,12 +195,12 @@ export const autopilotReels: Project = {
       { en: "Email alerts when a slot can’t be filled or a publication is blocked", sv: "Mejlvarningar när en tidslucka inte kan fyllas eller en publicering blockeras" },
     ],
     contribution: {
-      en: "Developed using an AI-assisted engineering workflow, with a focus on product requirements, system architecture, implementation, testing and iterative quality assurance. I defined the product and the safety rules, directed the implementation, reviewed and tested the changes, ran the production incident and operate the system.",
-      sv: "Utvecklad med ett AI-assisterat arbetssätt, med fokus på krav, systemarkitektur, implementation, testning och löpande kvalitetssäkring. Jag definierade produkten och säkerhetsreglerna, styrde implementationen, granskade och testade ändringarna, hanterade incidenten i drift och driver systemet.",
+      en: "Solo automation project developed through an AI-assisted engineering workflow. My contribution covers product requirements, architecture decisions, workflow orchestration, implementation review, testing, operational safeguards and system operation.",
+      sv: "Soloprojekt inom automation, utvecklat med ett AI-assisterat arbetssätt. Mitt bidrag omfattar produktkrav, arkitekturbeslut, orkestrering av arbetsflöden, granskning av implementationen, testning, driftsäkerhet och systemdrift.",
     },
   },
   internal: [
-    "Contribution wording is your proposed AI-assisted text — approve or edit.",
+    "Contribution wording approved by Rebin on 30 Nov 2026 (FINAL-CONTENT-REVIEW.md §4).",
     "Channel names, handles, hosting provider and published video links are intentionally omitted.",
   ],
 };

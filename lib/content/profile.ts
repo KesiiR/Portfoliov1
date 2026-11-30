@@ -59,8 +59,8 @@ export const cvPublication = {
  */
 export const wordingApprovals = {
   projectContributions: {
-    approved: false,
-    note: "Approve the contribution and AI wording for all nine projects (FINAL-CONTENT-REVIEW.md §4).",
+    approved: true,
+    note: "Contribution wording for all nine projects approved by Rebin (30 Nov 2026) and checked against the audit evidence.",
   },
 };
 
@@ -95,14 +95,14 @@ export const howIBuild: { title: L; body: L; provisional?: boolean; note?: strin
   },
 ];
 
-/** Shown under How I build, on the homepage and the About page. Pending Rebin's final approval. */
+/** Shown under How I build, on the homepage and the About page. Approved by Rebin (30 Nov 2026). */
 export const aiWorkflow = {
   text: {
-    en: "I use modern AI-assisted development tools as part of my engineering workflow, combining them with software architecture, code review, testing, debugging and continuous improvement.",
-    sv: "Jag använder moderna AI-assisterade utvecklingsverktyg som en del av mitt arbetssätt, i kombination med systemarkitektur, kodgranskning, testning, felsökning och kontinuerlig förbättring.",
+    en: "My engineering workflow combines software architecture, modern development tools, AI-assisted development, code review, automated testing and continuous improvement. I focus on building reliable, maintainable software and take responsibility for the technical decisions and quality of my work.",
+    sv: "Mitt arbetssätt kombinerar systemarkitektur, moderna utvecklingsverktyg, AI-assisterad utveckling, kodgranskning, automatiserad testning och kontinuerlig förbättring. Jag fokuserar på att bygga tillförlitlig och underhållbar mjukvara och tar ansvar för mina tekniska beslut och kvaliteten i mitt arbete.",
   },
-  provisional: true,
-  note: "Approve the general AI-assisted development statement and its place under How I build.",
+  provisional: false,
+  note: "General AI-assisted engineering statement approved by Rebin (30 Nov 2026).",
 };
 
 export const about = {
@@ -111,8 +111,8 @@ export const about = {
       en: "I build complete products, and I start with the person who will use them.",
       sv: "Jag bygger kompletta produkter och börjar med den som ska använda dem.",
     },
-    provisional: true,
-    note: "Approve the About lead (FINAL-CONTENT-REVIEW.md §3).",
+    provisional: false,
+    note: "About lead approved by Rebin (30 Nov 2026).",
   },
   paragraphs: [
     {
@@ -136,7 +136,7 @@ export const about = {
       sv: "På egen hand bygger jag produkter inom webb, mobil, SaaS, AI och automation, med fokus på tillgänglighet, tillförlitlighet och verklig nytta: Practify, RoutineKit, Vowenora och de andra projekten på sidan.",
     },
   ] as L[],
-  paragraphsProvisional: true,
+  paragraphsProvisional: false,
   taught: {
     provisional: false,
     note: "",

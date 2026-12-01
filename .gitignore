@@ -56,3 +56,16 @@ CLAUDE.md
 Thumbs.db
 Desktop.ini
 ehthumbs.db
+
+# Playwright
+/playwright-report
+/test-results
+
+# Screenshot provenance names private repositories — never commit it
+/lib/content/generated/screenshot-manifest.json
+
+# CV: only the two approved, sanitised public PDFs may be tracked.
+# Originals and editable sources stay outside the repo (they contain private contact details).
+/public/cv/*
+!/public/cv/rebin-youssef-cv-en.pdf
+!/public/cv/rebin-youssef-cv-sv.pdf

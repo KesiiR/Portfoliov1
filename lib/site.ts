@@ -1,24 +1,22 @@
+/**
+ * Site-wide configuration. The canonical production host is www — the apex
+ * domain redirects to it — so every absolute URL (canonical, og:url, sitemap,
+ * robots) must use this value.
+ */
 export const site = {
   name: "Rebin Youssef",
-  title: "Rebin Youssef - Frontend / Fullstack Developer",
-  shortTitle: "Rebin Youssef",
-  description:
-    "Frontend / fullstack developer building fast, accessible web apps with Next.js, React and TypeScript. Based in Sweden.",
-  url: "https://rebinyoussef.se",
+  url: "https://www.rebinyoussef.se",
   email: "rebinyoussef2@gmail.com",
-  location: "Sweden",
   links: {
     github: "https://github.com/KesiiR",
     linkedin: "https://www.linkedin.com/in/rebin-youssef-6a11b0364/",
     email: "mailto:rebinyoussef2@gmail.com",
   },
-  nav: [
-    { href: "/", label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/about", label: "About" },
-    { href: "/experience", label: "Experience" },
-    { href: "/contact", label: "Contact" },
-  ],
 } as const;
 
 export type SiteConfig = typeof site;
+
+export function absoluteUrl(path: string): string {
+  if (path === "/" || path === "") return `${site.url}/`;
+  return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+}

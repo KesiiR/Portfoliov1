@@ -3,20 +3,46 @@
 import { useEffect } from "react";
 
 /**
- * One IntersectionObserver for the whole page. Adds `.is-visible` once to
+ * One IntersectionObserver for the whole site. Adds `.is-visible` once to
  * every [data-reveal] element and every contour field that draws on view.
  * Without JavaScript nothing is hidden (styles key off html.js).
+ *
+ * This component lives in the root layout and mounts once, so a
+ * MutationObserver also picks up elements rendered by client-side
+ * navigation; otherwise they would stay hidden after following a link.
  */
 export function RevealObserver() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("js");
-    const targets = Array.from(document.querySelectorAll<HTMLElement | SVGElement>("[data-reveal], .contour[data-draw='view']"));
+    const selector = "[data-reveal], .contour[data-draw='view']";
+    const pending = () => Array.from(document.querySelectorAll<HTMLElement | SVGElement>(selector)).filter((el) => !el.classList.contains("is-visible"));
+
+    let frame = 0;
+    const watch = (scan: () => void) => {
+      const mo = new MutationObserver(() => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          scan();
+        });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      return mo;
+    };
+
     if (!("IntersectionObserver" in window)) {
-      targets.forEach((el) => el.classList.add("is-visible"));
-      return;
+      const showAll = () => pending().forEach((el) => el.classList.add("is-visible"));
+      showAll();
+      const mo = watch(showAll);
+      return () => {
+        mo.disconnect();
+        cancelAnimationFrame(frame);
+      };
     }
+
     const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const observed = new WeakSet<Element>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -28,8 +54,20 @@ export function RevealObserver() {
       },
       { threshold: mobile ? 0.1 : 0.2 },
     );
-    targets.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const scan = () => {
+      for (const el of pending()) {
+        if (observed.has(el)) continue;
+        observed.add(el);
+        io.observe(el);
+      }
+    };
+    scan();
+    const mo = watch(scan);
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
   return null;
 }

@@ -80,6 +80,40 @@ test("reduced motion: entrance and line animations show their final state", asyn
   expect(await page.locator(".contour path").first().evaluate((el) => getComputedStyle(el).strokeDashoffset)).toBe("0px");
 });
 
+test.describe("reveal after client-side navigation (normal motion)", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  for (const [from, linkName, to] of [
+    ["/projects", "RoutineKit", "/projects/routinekit"],
+    ["/sv/projects", "Practify", "/sv/projects/practify"],
+  ] as const) {
+    test(`screenshots become visible after following a link ${from} → ${to}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(from);
+      await page.getByRole("link", { name: linkName, exact: true }).first().click();
+      await page.waitForURL(`**${to}`);
+      const reveals = page.locator("[data-reveal]");
+      expect(await reveals.count()).toBeGreaterThan(0);
+      for (const el of await reveals.all()) {
+        await el.scrollIntoViewIfNeeded();
+        await expect(el).toHaveClass(/is-visible/);
+        await expect(el).toHaveCSS("opacity", "1");
+      }
+    });
+  }
+
+  test("homepage panels reveal again after navigating back to Home", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects");
+    await page.getByRole("banner").getByRole("link", { name: "Rebin Youssef" }).click();
+    await page.waitForURL(/\/$/);
+    for (const el of await page.locator("[data-reveal]").all()) {
+      await el.scrollIntoViewIfNeeded();
+      await expect(el).toHaveClass(/is-visible/);
+    }
+  });
+});
+
 test("CV links only point at the two approved PDFs", async ({ page }) => {
   await page.goto("/");
   const hrefs = await page.locator('a[href^="/cv/"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
